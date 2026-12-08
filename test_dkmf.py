@@ -1,0 +1,372 @@
+'''Unit tests with mock data for dkmf.by catalog parsing, rights, and Commons ops.'''
+
+import hashlib
+import json
+from pathlib import Path
+from unittest import mock
+
+import pytest
+
+import commons_ops
+import dkmf_client
+import rights
+import wikidata_ops
+
+
+MOCK_PAINTING_JSON = {
+	'Id': '11111111-2222-3333-4444-555555555555',
+	'Name': 'Картина «Пейзаж у реки»',
+	'NameBe': 'Карціна «Пейзаж ля ракі»',
+	'Url': 'kartina-peizazh-u-reki',
+	'DetailUrl': '/catalog/kartina-peizazh-u-reki',
+	'Image': {
+		'Path': 'https://cdn.dkmf.by/Catalog/AAA/img1.JPG',
+	},
+	'Country': 'Расійская Імперыя',
+	'Place': 'Мінск',
+	'PlaceString': 'Расійская Імперыя, Мінск',
+	'Latitude': 53.9,
+	'Longitude': 27.56,
+	'Width': 0.0,
+	'Height': 40.5,
+	'Length': 60.0,
+	'PointsString': 'см',
+	'Summary': 'Пейзаж с рекой и лесом.',
+	'SummaryBe': 'Пейзаж з ракой і лесам.',
+	'State': 'Хорошее',
+	'StateBe': 'Добрае',
+	'Additional': 'Инв. КП 123',
+	'AdditionalBe': 'Інв. КП 123',
+	'Shape': {
+		'Name': 'Станковая живопись',
+		'NameBe': 'Станковы жывапіс',
+		'Species': {
+			'Name': 'Живопись',
+			'NameBe': 'Жывапіс',
+			'Url': 'zhivopis',
+			'TypeName': 'Выяўленчая',
+		},
+	},
+	'Museum': 'Нацыянальны мастацкі музей Рэспублікі Беларусь',
+	'Materials': ['Палатно'],
+	'Technologies': ['Алей'],
+	'Authors': ['Бялыніцкі-Біруля В.К.'],
+	'CreatingTimes': [
+		{
+			'IsSupposably': False,
+			'StartYear': 1910,
+			'EndYear': 1912,
+			'PeriodString': '1910 — 1912 гг.',
+		}
+	],
+}
+
+
+def test_parse_exhibit_json_and_extra_images() -> None:
+	html = (
+		'<a href="https://cdn.dkmf.by/Catalog/AAA/img1.JPG">1</a>'
+		'<a href="https://cdn.dkmf.by/Catalog/AAA/img2.JPG">2</a>'
+	)
+	extra = dkmf_client.extract_detail_image_urls(html)
+	rec = dkmf_client.parse_exhibit_json(MOCK_PAINTING_JSON, extra_image_urls=extra)
+
+	assert rec.exhibit_id == '11111111-2222-3333-4444-555555555555'
+	assert rec.detail_url == 'https://dkmf.by/catalog/kartina-peizazh-u-reki'
+	assert rec.species_url == 'zhivopis'
+	assert rec.image_urls == (
+		'https://cdn.dkmf.by/Catalog/AAA/img1.JPG',
+		'https://cdn.dkmf.by/Catalog/AAA/img2.JPG',
+	)
+	assert rec.width is None
+	assert rec.height == 40.5
+	assert rec.length == 60.0
+
+
+def test_rights_rejects_3d_species() -> None:
+	raw = dict(MOCK_PAINTING_JSON)
+	raw['Shape'] = {
+		'Name': 'Скульптура',
+		'NameBe': 'Скульптура',
+		'Species': {'Url': 'skulptura', 'Name': 'Скульптура', 'NameBe': 'Скульптура', 'TypeName': 'Выяўленчая'},
+	}
+	rec = dkmf_client.parse_exhibit_json(raw)
+	dec = rights.evaluate_rights(rec, visual_2d_verified=True, author_death_years={'Бялыніцкі-Біруля В.К.': 1910}, current_year=2026)
+	assert not dec.eligible
+	assert 'non-2D' in dec.reason
+
+
+def test_rights_requires_visual_2d_verification() -> None:
+	rec = dkmf_client.parse_exhibit_json(MOCK_PAINTING_JSON)
+	dec = rights.evaluate_rights(rec, visual_2d_verified=False, author_death_years={'Бялыніцкі-Біруля В.К.': 1957}, current_year=2026)
+	assert not dec.eligible
+	assert 'visual 2D' in dec.reason
+
+
+def test_rights_belarus_2024_extension_and_us_dual_check() -> None:
+	rec = dkmf_client.parse_exhibit_json(MOCK_PAINTING_JSON)
+
+	# Author died 1957 (<=1973 PD in Belarus before Nov 2024 extension, <70 years ago) and work 1910-1912 (<=1930 US PD)
+	# Must NOT pass PD-Belarus as PD-Art param 1 (which triggers Category:PD-scan with incorrect primary license).
+	dec_ok = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1957},
+		current_year=2026,
+	)
+	assert dec_ok.eligible
+	assert '{{PD-Art|PD-Belarus}}' not in dec_ok.license_wikitext
+	assert '{{PD-Art|PD-US-expired}}' in dec_ok.license_wikitext
+	assert '{{PD-Belarus}}' in dec_ok.license_wikitext
+
+	# Author died 1937 (>70 years ago) and work <=1930 -> clean PD-Art|PD-old-auto-expired|deathyear=1937
+	dec_1937 = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1937},
+		current_year=2026,
+	)
+	assert dec_1937.eligible
+	assert dec_1937.license_wikitext == '{{PD-Art|PD-old-auto-expired|deathyear=1937}}'
+
+	# Author died 1974 -> NOT PD in Belarus after Nov 2024 life+70 extension
+	dec_1974 = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1974},
+		current_year=2026,
+	)
+	assert not dec_1974.eligible
+	assert 'Belarus' in dec_1974.reason
+
+	# Author died 1920 -> >100 years ago + pre-1931 -> PD-old-auto-expired
+	dec_old = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1920},
+		current_year=2026,
+	)
+	assert dec_old.eligible
+	assert dec_old.license_wikitext == '{{PD-Art|PD-old-auto-expired|deathyear=1920}}'
+
+
+def test_rights_post_1930_requires_uraa_safe_death_year() -> None:
+	raw = dict(MOCK_PAINTING_JSON)
+	raw['CreatingTimes'] = [{'IsSupposably': False, 'StartYear': 1935, 'EndYear': 1935, 'PeriodString': '1935 г.'}]
+	rec = dkmf_client.parse_exhibit_json(raw)
+
+	# Died 1957: PD in Belarus, but NOT pre-1931 and NOT PD in Belarus on 1997 URAA date -> rejected
+	dec_fail = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1957},
+		current_year=2026,
+	)
+	assert not dec_fail.eligible
+	assert 'US' in dec_fail.reason
+
+	# Died 1945 (<=1946): already PD in Belarus on 12 Dec 1997 URAA date -> eligible
+	dec_uraa = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1945},
+		current_year=2026,
+	)
+	assert dec_uraa.eligible
+
+
+def test_rights_anonymous_over_120_years_and_missing_author_death() -> None:
+	# Named author with no verified death year -> rejected
+	rec_named = dkmf_client.parse_exhibit_json(MOCK_PAINTING_JSON)
+	dec_missing = rights.evaluate_rights(rec_named, visual_2d_verified=True, current_year=2026)
+	assert not dec_missing.eligible
+	assert 'missing verified death year' in dec_missing.reason
+
+	# Anonymous work dated 1898 -> eligible under PD-scan|PD-old-assumed-expired
+	raw_anon = dict(MOCK_PAINTING_JSON)
+	raw_anon['Authors'] = []
+	raw_anon['Shape'] = {
+		'Name': 'Открытка',
+		'NameBe': 'Паштоўка',
+		'Species': {'Url': 'fotodokumenti', 'Name': 'Фотодокументы', 'NameBe': 'Фотадакументы', 'TypeName': 'Аўдыёвізуальная'},
+	}
+	raw_anon['CreatingTimes'] = [{'IsSupposably': False, 'StartYear': 1898, 'EndYear': 1898, 'PeriodString': '1898 г.'}]
+	rec_anon = dkmf_client.parse_exhibit_json(raw_anon)
+	dec_anon = rights.evaluate_rights(rec_anon, visual_2d_verified=True, current_year=2026)
+	assert dec_anon.eligible
+	assert dec_anon.license_wikitext == '{{PD-scan|PD-old-assumed-expired}}'
+
+	# Anonymous work dated 1915 -> too recent for >120y assumption
+	raw_anon_recent = dict(raw_anon)
+	raw_anon_recent['CreatingTimes'] = [{'IsSupposably': False, 'StartYear': 1915, 'EndYear': 1915, 'PeriodString': '1915 г.'}]
+	dec_recent = rights.evaluate_rights(
+		dkmf_client.parse_exhibit_json(raw_anon_recent),
+		visual_2d_verified=True,
+		current_year=2026,
+	)
+	assert not dec_recent.eligible
+
+
+def test_filename_sanitization_and_length_cap() -> None:
+	name = commons_ops.build_descriptive_filename(
+		'«Полоцкъ. Верхній замок?» a=b',
+		year_label='1900',
+		museum_short='Polotsk Museum',
+		part_index=1,
+		total_parts=2,
+	)
+	assert '?' not in name
+	assert '«' not in name
+	assert name.endswith('- 01.jpg')
+
+	long_title = 'Вельмі доўгая назва ' * 30
+	long_name = commons_ops.build_descriptive_filename(long_title, year_label='1890')
+	assert len(long_name.encode('utf-8')) <= commons_ops.MAX_FILENAME_UTF8_BYTES
+	assert long_name.endswith('.jpg')
+
+
+def test_parse_allimages_sha1_response() -> None:
+	sha1 = 'a' * 40
+	assert commons_ops.parse_allimages_sha1_response({'query': {'allimages': []}}, sha1) == []
+	assert commons_ops.parse_allimages_sha1_response(
+		{'query': {'allimages': [{'title': 'File:Test.jpg', 'sha1': sha1}]}},
+		sha1,
+	) == ['File:Test.jpg']
+	with pytest.raises(ValueError):
+		commons_ops.parse_allimages_sha1_response({'query': {'allimages': []}, 'continue': {'aifrom': 'X'}}, sha1)
+	with pytest.raises(ValueError):
+		commons_ops.parse_allimages_sha1_response({'error': {'code': 'maxlag'}}, sha1)
+
+
+def test_build_commons_wikitext_and_category_idempotency() -> None:
+	rec = dkmf_client.parse_exhibit_json(MOCK_PAINTING_JSON)
+	dec = rights.evaluate_rights(
+		rec,
+		visual_2d_verified=True,
+		author_death_years={'Бялыніцкі-Біруля В.К.': 1920},
+		current_year=2026,
+	)
+	wt = commons_ops.build_commons_wikitext(
+		rec,
+		dec,
+		description_en='Landscape by a river.',
+		categories=('Paintings in Belarus',),
+		use_artwork_template=True,
+		image_url=rec.image_urls[0],
+	)
+	assert '{{Artwork' in wt
+	assert 'https://dkmf.by/catalog/kartina-peizazh-u-reki' in wt
+	assert '[[Category:Paintings in Belarus]]' in wt
+	assert f'[[Category:{commons_ops.DKMF_COMMON_CATEGORY}]]' in wt
+
+	updated, changed = commons_ops.add_category_to_wikitext(wt)
+	assert not changed
+	assert updated == wt
+
+	plain = '== Summary ==\n[[Category:Belarus]]\n'
+	updated2, changed2 = commons_ops.add_category_to_wikitext(plain)
+	assert changed2
+	assert f'[[Category:{commons_ops.DKMF_COMMON_CATEGORY}]]' in updated2
+
+
+def test_rights_belarus_official_exempt_and_unpublished_anonymous() -> None:
+	bonistika_shape = {
+		'Name': 'Денежный знак',
+		'NameBe': 'Грашовы знак',
+		'Species': {'Url': 'bonistika', 'Name': 'Бонистика', 'NameBe': 'Баністыка', 'TypeName': 'Пісьмовая'},
+	}
+	rec_1899 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': bonistika_shape,
+			'CreatingTimes': [{'StartYear': 1899, 'EndYear': 1899, 'IsSupposably': False, 'PeriodString': '1899'}],
+		}
+	)
+	dec_exempt = rights.evaluate_rights(
+		rec_1899,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		current_year=2026,
+	)
+	assert dec_exempt.eligible
+	assert dec_exempt.license_wikitext == '{{PD-scan|PD-BY-exempt}}\n{{PD-US-expired}}'
+
+	rec_1995 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': bonistika_shape,
+			'CreatingTimes': [{'StartYear': 1995, 'EndYear': 1995, 'IsSupposably': False, 'PeriodString': '1995'}],
+		}
+	)
+	dec_exempt_recent = rights.evaluate_rights(
+		rec_1995,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		current_year=2026,
+	)
+	assert not dec_exempt_recent.eligible
+
+	dec_unpub = rights.evaluate_rights(
+		rec_1899,
+		visual_2d_verified=True,
+		published_pre_cutoff=False,
+		current_year=2026,
+	)
+	assert not dec_unpub.eligible
+
+
+def test_dkmf_client_search_fetch_and_download_with_mocks(tmp_path: Path) -> None:
+	client = dkmf_client.DkmfClient(max_attempts=2)
+	search_payload = json.dumps({'Count': 1, 'Exhibits': [MOCK_PAINTING_JSON]}).encode('utf-8')
+	detail_html = b'<img src="https://cdn.dkmf.by/Catalog/AAA/img2.JPG">'
+	img_bytes = b'\xff\xd8\xff\xd9mockjpeg'
+
+	with mock.patch.object(client, '_request_bytes', return_value=search_payload):
+		total, items = client.search_exhibits(page=0, filters={'Specieses': ['zhivopis']})
+	assert total == 1
+	assert len(items) == 1
+
+	with mock.patch.object(client, '_request_bytes', return_value=detail_html):
+		rec, html = client.fetch_full_exhibit(MOCK_PAINTING_JSON)
+	assert 'img2.JPG' in html
+	assert len(rec.image_urls) == 2
+
+	dest = tmp_path / 'sample.jpg'
+	with mock.patch.object(client, '_request_bytes', return_value=img_bytes):
+		payload, sha1_hex, sha256_hex = client.download_image('https://cdn.dkmf.by/Catalog/AAA/img1.JPG', dest)
+	assert payload == img_bytes
+	assert dest.read_bytes() == img_bytes
+	assert sha1_hex == hashlib.sha1(img_bytes).hexdigest()
+	assert sha256_hex == hashlib.sha256(img_bytes).hexdigest()
+
+
+def test_wikidata_claim_target_exists() -> None:
+	class _EntityTarget:
+		id = 'Q2584571'
+
+	class _FileTarget:
+		def title(self, with_ns: bool = True) -> str:
+			return 'Example.jpg' if not with_ns else 'File:Example.jpg'
+
+	class _Claim:
+		def __init__(self, target):
+			self._target = target
+
+		def getTarget(self):
+			return self._target
+
+	class _Item:
+		claims = {
+			'P195': [_Claim(_EntityTarget())],
+			'P18': [_Claim(_FileTarget())],
+			'P856': [_Claim('https://dkmf.by')],
+			'P999': [_Claim(None)],
+		}
+
+	item = _Item()
+	assert wikidata_ops.claim_target_exists(item, 'P195', 'Q2584571')
+	assert not wikidata_ops.claim_target_exists(item, 'P195', 'Q999')
+	assert wikidata_ops.claim_target_exists(item, 'P18', 'Example.jpg')
+	assert wikidata_ops.claim_target_exists(item, 'P856', 'https://dkmf.by')
+	assert not wikidata_ops.claim_target_exists(item, 'P999', 'anything')

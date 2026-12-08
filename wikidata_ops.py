@@ -1,0 +1,101 @@
+'''Wikidata helpers for linking uploaded dkmf.by images and creating items.
+
+Uses Pywikibot with the configured account (Vitaly Zdanevich) over a direct
+connection (without VPN). All mutations check for existing claims before adding
+statements to remain idempotent.
+'''
+
+import os
+from typing import Any
+
+from commons_ops import DEFAULT_PYWIKIBOT_DIR
+
+
+def get_wikidata_repo(pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR, username: str = 'Vitaly Zdanevich') -> Any:
+	'''Return a logged-in Pywikibot Wikidata DataSite.'''
+	os.environ['PYWIKIBOT_DIR'] = pywikibot_dir
+	import pywikibot
+
+	pywikibot.config.usernames['wikidata']['wikidata'] = username
+	site = pywikibot.Site('wikidata', 'wikidata')
+	site.login()
+	return site.data_repository()
+
+
+def claim_target_exists(item: Any, prop_id: str, expected_id_or_str: str) -> bool:
+	'''Check whether a Wikidata item already has a claim with the given value.'''
+	claims = item.claims.get(prop_id, [])
+	for claim in claims:
+		target = claim.getTarget()
+		if target is None:
+			continue
+		if isinstance(target, str):
+			if target == expected_id_or_str:
+				return True
+			continue
+		if hasattr(target, 'id') and target.id == expected_id_or_str:
+			return True
+		if hasattr(target, 'title') and target.title(with_ns=False) == expected_id_or_str:
+			return True
+		if str(target) == expected_id_or_str:
+			return True
+	return False
+
+
+def add_image_to_wikidata_item(
+	qid: str,
+	commons_filename: str,
+	*,
+	source_url: str = '',
+	summary: str = 'Add image from State Catalog of the Museum Fund of the Republic of Belarus (dkmf.by)',
+	pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR,
+) -> bool:
+	'''Add P18 (image) to an existing Wikidata item if no P18 is present yet.'''
+	import pywikibot
+
+	repo = get_wikidata_repo(pywikibot_dir=pywikibot_dir)
+	item = pywikibot.ItemPage(repo, qid)
+	item.get()
+	if item.claims.get('P18'):
+		return False
+
+	commons_site = pywikibot.Site('commons', 'commons')
+	file_page = pywikibot.FilePage(commons_site, f'File:{commons_filename}')
+	claim = pywikibot.Claim(repo, 'P18')
+	claim.setTarget(file_page)
+	item.addClaim(claim, summary=summary)
+
+	if source_url:
+		ref_url = pywikibot.Claim(repo, 'P854')
+		ref_url.setTarget(source_url)
+		claim.addSources([ref_url], summary=summary)
+	return True
+
+
+def create_wikidata_item(
+	labels: dict[str, str],
+	descriptions: dict[str, str],
+	*,
+	aliases: dict[str, list[str]] | None = None,
+	sitelinks: dict[str, str] | None = None,
+	summary: str = 'Create item from State Catalog of the Museum Fund of the Republic of Belarus (dkmf.by)',
+	pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR,
+) -> str:
+	'''Create a new Wikidata item with multilingual labels, descriptions, and sitelinks.'''
+	import pywikibot
+
+	repo = get_wikidata_repo(pywikibot_dir=pywikibot_dir)
+	item = pywikibot.ItemPage(repo)
+	data: dict[str, Any] = {
+		'labels': labels,
+		'descriptions': descriptions,
+	}
+	if aliases:
+		data['aliases'] = aliases
+	if sitelinks:
+		data['sitelinks'] = [
+			{'site': site_key, 'title': title}
+			for site_key, title in sitelinks.items()
+		]
+	item.editEntity(data, summary=summary)
+	return item.getID()
