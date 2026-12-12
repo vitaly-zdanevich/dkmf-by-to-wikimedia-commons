@@ -54,7 +54,18 @@ ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
 	'PD-RU-exempt',
 	'PD-Poland-exempt',
 	'PD-UA-exempt',
+	'PD-UAGov-Money',
 	'PD-GermanGov',
+	'PD-USGov',
+})
+
+# Official currency and government edict tags accepted on Wikimedia Commons
+# even for post-1930 issues per Commons:Currency and territory copyright rules.
+POST_CUTOFF_EXEMPT_TAGS = frozenset({
+	'PD-BY-exempt',
+	'PD-RU-exempt',
+	'PD-UAGov-Money',
+	'PD-USGov',
 })
 
 # Source-country Commons tags for genuinely anonymous/pseudonymous works
@@ -124,6 +135,8 @@ def evaluate_rights(
 	allow_anonymous_override: bool = False,
 	is_belarus_official_exempt: bool = False,
 	official_exempt_tag: str = 'PD-BY-exempt',
+	official_exempt_type: str = '',
+	allow_post_cutoff_exempt: bool = False,
 	anonymous_published_country: str = '',
 	published_pre_cutoff: bool = True,
 	current_year: int | None = None,
@@ -142,6 +155,11 @@ def evaluate_rights(
 	  banknotes, or postage signs exempt in their source jurisdiction.
 	- official_exempt_tag: Commons exemption template paired with PD-US-expired
 	  when `is_belarus_official_exempt` is True (defaults to `PD-BY-exempt`).
+	- official_exempt_type: Optional `type=` parameter for `PD-BY-exempt` or
+	  `PD-RU-exempt` (e.g. `'banknotes'`).
+	- allow_post_cutoff_exempt: True only for official currency or government
+	  edicts in jurisdictions (`PD-BY-exempt`, `PD-RU-exempt`, `PD-UAGov-Money`,
+	  `PD-USGov`) accepted on Commons after the US 95-year cutoff.
 	- anonymous_published_country: Source jurisdiction code (`BY`, `RU`, or `EU`)
 	  for genuinely anonymous works lawfully published on or before the US
 	  expiration cutoff (`<= current_year - 96`).
@@ -184,11 +202,24 @@ def evaluate_rights(
 				verified_death_year=None,
 			)
 		us_cutoff = now_year - 96
+		tag_expr = (
+			f'{official_exempt_tag}|type={official_exempt_type}'
+			if official_exempt_type
+			else official_exempt_tag
+		)
 		if latest_year is not None and latest_year <= us_cutoff:
 			return RightsDecision(
 				eligible=True,
 				reason=f'Official exemption ({official_exempt_tag}) + US expired publication',
-				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{{official_exempt_tag}}}}}',
+				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{{tag_expr}}}}}',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
+		if allow_post_cutoff_exempt and official_exempt_tag in POST_CUTOFF_EXEMPT_TAGS:
+			return RightsDecision(
+				eligible=True,
+				reason=f'Post-cutoff official currency/edict exemption ({official_exempt_tag})',
+				license_wikitext=f'{{{{{tag_expr}}}}}',
 				latest_creation_year=latest_year,
 				verified_death_year=None,
 			)

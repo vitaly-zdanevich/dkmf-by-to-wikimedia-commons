@@ -450,3 +450,64 @@ def test_rights_pre_1931_anonymous_published_and_exempt_tags() -> None:
 	)
 	assert dec_pl_exempt.eligible
 	assert dec_pl_exempt.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Poland-exempt}}'
+
+
+def test_rights_post_1930_official_currency_and_edicts() -> None:
+	bonistika_shape = {
+		'Name': 'Денежный знак',
+		'NameBe': 'Грашовы знак',
+		'Species': {'Url': 'bonistika', 'Name': 'Бонистика', 'NameBe': 'Баністыка', 'TypeName': 'Пісьмовая'},
+	}
+	rec_1992_by = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': bonistika_shape,
+			'CreatingTimes': [{'StartYear': 1992, 'EndYear': 1992, 'IsSupposably': False, 'PeriodString': '1992'}],
+		}
+	)
+	dec_by = rights.evaluate_rights(
+		rec_1992_by,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-BY-exempt',
+		official_exempt_type='banknotes',
+		allow_post_cutoff_exempt=True,
+		current_year=2026,
+	)
+	assert dec_by.eligible
+	assert dec_by.license_wikitext == '{{PD-BY-exempt|type=banknotes}}'
+
+	dec_ru = rights.evaluate_rights(
+		rec_1992_by,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-RU-exempt',
+		official_exempt_type='banknotes',
+		allow_post_cutoff_exempt=True,
+		current_year=2026,
+	)
+	assert dec_ru.eligible
+	assert dec_ru.license_wikitext == '{{PD-RU-exempt|type=banknotes}}'
+
+	dec_us = rights.evaluate_rights(
+		rec_1992_by,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-USGov',
+		allow_post_cutoff_exempt=True,
+		current_year=2026,
+	)
+	assert dec_us.eligible
+	assert dec_us.license_wikitext == '{{PD-USGov}}'
+
+	# Post-1930 German or Polish currency must still be rejected.
+	dec_de = rights.evaluate_rights(
+		rec_1992_by,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-GermanGov',
+		allow_post_cutoff_exempt=True,
+		current_year=2026,
+	)
+	assert not dec_de.eligible
