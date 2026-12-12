@@ -102,6 +102,7 @@ def main() -> None:
 						any(k in low for k in WARNING_SUBSTRINGS)
 						and 'files with no machine-readable' not in low
 						and 'missing sdc' not in low
+						and not (low.startswith('category:artworks ') and 'missing' in low)
 					):
 						pair = (t, ct)
 						if pair not in warnings:
