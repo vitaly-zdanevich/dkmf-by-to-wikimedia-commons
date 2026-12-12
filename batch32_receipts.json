@@ -1,0 +1,642 @@
+[
+  {
+    "slug": "null-1-3-1-1",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 1 ruble State Credit Note 1898 issue (1914) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_1_ruble_State_Credit_Note_1898_issue_%281914%29_-_Lyuban_Museum.jpg",
+    "sha1": "991ab8bcadb29d6bafb1537e41130a71ac90f5de",
+    "bytes": 48310,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/null-1-3-1-1"
+  },
+  {
+    "slug": "banknot-5-rubleji",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 5 rubles State Credit Note 1909 issue - Maksim Bahdanovich Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_5_rubles_State_Credit_Note_1909_issue_-_Maksim_Bahdanovich_Museum.jpg",
+    "sha1": "3770c5b41168a034259da150efc501738ab8b5c5",
+    "bytes": 286567,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/banknot-5-rubleji"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-kreditnyi-bilet-10-desiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 10 rubles State Credit Note 1909 issue - Klichau Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_10_rubles_State_Credit_Note_1909_issue_-_Klichau_Museum.jpg",
+    "sha1": "fc12614eb8b1d3ea5b26f26ea62e08de0a376078",
+    "bytes": 87466,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-kreditnyi-bilet-10-desiat-rublei"
+  },
+  {
+    "slug": "banknot-25-rubleji",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 25 rubles State Credit Note Tsar Alexander III portrait (1909) - Maksim Bahdanovich Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_25_rubles_State_Credit_Note_Tsar_Alexander_III_portrait_%281909%29_-_Maksim_Bahdanovich_Museum.jpg",
+    "sha1": "b5da252480be89aa55824da7896f5f436fed5eb2",
+    "bytes": 122142,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/banknot-25-rubleji"
+  },
+  {
+    "slug": "bilet-kreditnyi-gosudarstvennyi-sto-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 100 rubles State Credit Note Katenka (1910) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_100_rubles_State_Credit_Note_Katenka_%281910%29_-_Orsha_Museum.jpg",
+    "sha1": "5c880528fc31041a7c84f217713ce635c8304311",
+    "bytes": 92523,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-gosudarstvennyi-sto-rublei"
+  },
+  {
+    "slug": "bilet-gosudarstvennyi-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 50 rubles 4 percent State Treasury Bond with coupon (1914) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_50_rubles_4_percent_State_Treasury_Bond_with_coupon_%281914%29_-_Orsha_Museum.jpg",
+    "sha1": "f5c32fd0bcf3d9fc6dca1a1b542d9b58e046a57c",
+    "bytes": 104167,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-gosudarstvennyi-piatdesiat-rublei"
+  },
+  {
+    "slug": "znak-gosudarstvennyi-kaznacheiskii-odna-kopeika",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 1 kopek WWI Treasury emergency small-change note (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_1_kopek_WWI_Treasury_emergency_small-change_note_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "97788e7ed93dd7e39f95a059e79f1507185b5273",
+    "bytes": 36328,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-gosudarstvennyi-kaznacheiskii-odna-kopeika"
+  },
+  {
+    "slug": "znak-gosudarstvennyi-kaznacheiskii-dve-kopeiki",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 2 kopeks WWI Treasury emergency small-change note (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_2_kopeks_WWI_Treasury_emergency_small-change_note_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "902157a62d71126e3dc911de3505f6105536648b",
+    "bytes": 84422,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-gosudarstvennyi-kaznacheiskii-dve-kopeiki"
+  },
+  {
+    "slug": "znak-gosudarstvennyi-kaznacheiskii-tri-kopeiki",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 3 kopeks WWI Treasury emergency small-change note (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_3_kopeks_WWI_Treasury_emergency_small-change_note_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "ef8c32a0e40c51a0481ba634726b7988d847b535",
+    "bytes": 87584,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-gosudarstvennyi-kaznacheiskii-tri-kopeiki"
+  },
+  {
+    "slug": "znak-gosudarstvennyi-kaznacheiskii-piat-kopeek",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 5 kopeks WWI Treasury emergency small-change note (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_5_kopeks_WWI_Treasury_emergency_small-change_note_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "f3f5b9edaa4b8fa90638c71d89b9f292189357de",
+    "bytes": 36521,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-gosudarstvennyi-kaznacheiskii-piat-kopeek"
+  },
+  {
+    "slug": "znak-denezhnyi-piatdesiat-kopeek",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 50 kopeks WWI Treasury emergency small-change note (1915) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_50_kopeks_WWI_Treasury_emergency_small-change_note_%281915%29_-_Orsha_Museum.jpg",
+    "sha1": "c55575d3c1bd7b790e696c359feea849f2f43c8b",
+    "bytes": 126414,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-piatdesiat-kopeek"
+  },
+  {
+    "slug": "marka-dengi-1-kopeika",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 1 kopek Romanov postage stamp-money (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_1_kopek_Romanov_postage_stamp-money_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "b58c868a9d9fd35b9167292ac7f74d94b635d28c",
+    "bytes": 74837,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-dengi-1-kopeika"
+  },
+  {
+    "slug": "marka-dengi-3-kopeiki",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 3 kopeks Romanov postage stamp-money (1915) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_3_kopeks_Romanov_postage_stamp-money_%281915%29_-_Lyuban_Museum.jpg",
+    "sha1": "ee584413034abc91d41b79dd70d9f6a390ef868e",
+    "bytes": 80243,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-dengi-3-kopeiki"
+  },
+  {
+    "slug": "marka-kaznachejiskaja-15-kopeek",
+    "status": "uploaded",
+    "commons_title": "File:Russian Empire 15 kopeks Romanov postage stamp-money Nicholas I (1915) - Hrodna Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Empire_15_kopeks_Romanov_postage_stamp-money_Nicholas_I_%281915%29_-_Hrodna_Museum.jpg",
+    "sha1": "36fa3c41840a23a2b45bfe7564fac47773657d6e",
+    "bytes": 48819,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-kaznachejiskaja-15-kopeek"
+  },
+  {
+    "slug": "znak-kaznacheiskii-dvadtcat-rublei-1-1",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 20 rubles Kerenka treasury note (1917) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_20_rubles_Kerenka_treasury_note_%281917%29_-_Lyuban_Museum.jpg",
+    "sha1": "25ae05d85114fdaa9d0f4981f788daac7db14fba",
+    "bytes": 113641,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-kaznacheiskii-dvadtcat-rublei-1-1"
+  },
+  {
+    "slug": "bilet-obmennyi-kaznacheiskii-kaznacheiskii-znak-40-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 40 rubles Kerenka treasury note (1917) - Klichau Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_40_rubles_Kerenka_treasury_note_%281917%29_-_Klichau_Museum.jpg",
+    "sha1": "2de4ceecd94f84db9aa32501d223e5ba32866cea",
+    "bytes": 91088,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-obmennyi-kaznacheiskii-kaznacheiskii-znak-40-rublei"
+  },
+  {
+    "slug": "znak-kaznacheiskii-sto-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 100 rubles American Bank Note Co. banknote (1917) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_100_rubles_American_Bank_Note_Co._banknote_%281917%29_-_Lyuban_Museum.jpg",
+    "sha1": "0cd8bdc89bbee709138f96a6e1e6409e06b921d0",
+    "bytes": 90001,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-kaznacheiskii-sto-rublei"
+  },
+  {
+    "slug": "bilet-kreditnyi-dvesti-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 250 rubles State Credit Note reverse (1917) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_250_rubles_State_Credit_Note_reverse_%281917%29_-_Orsha_Museum.jpg",
+    "sha1": "2ef2eac4cd9f9827bbcec0754684a7469ca0b8ad",
+    "bytes": 103860,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-dvesti-piatdesiat-rublei"
+  },
+  {
+    "slug": "denezhnyi-znak-piatsot-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 500 rubles State Credit Note 1918 issue - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_500_rubles_State_Credit_Note_1918_issue_-_Orsha_Museum.jpg",
+    "sha1": "6036c0f536efdc405f7998c7b056ba8ffc9d9592",
+    "bytes": 97843,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/denezhnyi-znak-piatsot-rublei"
+  },
+  {
+    "slug": "bilet-kreditnyi-tysiacha-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 1000 rubles State Credit Note 1918 issue - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_1000_rubles_State_Credit_Note_1918_issue_-_Orsha_Museum.jpg",
+    "sha1": "0da49a53c10e068c7a7c7c4429647bf3b654c68e",
+    "bytes": 132517,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-tysiacha-rublei"
+  },
+  {
+    "slug": "kupony-ot-5-obligatcii-zaima-svobody",
+    "status": "uploaded",
+    "commons_title": "File:Russian Provisional Government 1917 5 percent Freedom Loan bond coupons (1918) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARussian_Provisional_Government_1917_5_percent_Freedom_Loan_bond_coupons_%281918%29_-_Orsha_Museum.jpg",
+    "sha1": "50b1d01ab25ad629511b242174c83d5527c00c56",
+    "bytes": 124701,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/kupony-ot-5-obligatcii-zaima-svobody"
+  },
+  {
+    "slug": "znak-denezhnyi-dvesti-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Ukrainian Peoples Republic 250 karbovantsiv banknote reverse (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUkrainian_Peoples_Republic_250_karbovantsiv_banknote_reverse_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "00f5f2dde9523308cf2ea2fc77141c49c43838bb",
+    "bytes": 90802,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-UA-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-dvesti-piatdesiat-rublei"
+  },
+  {
+    "slug": "bony-zakavkazskogo-komissariata-piat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Transcaucasian Commissariat 3 rubles banknote reverse (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ATranscaucasian_Commissariat_3_rubles_banknote_reverse_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "4f32e80398437db415f34476885c5812470a6ddb",
+    "bytes": 106621,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bony-zakavkazskogo-komissariata-piat-rublei"
+  },
+  {
+    "slug": "bony-zakavkazskogo-komissariata-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Transcaucasian Commissariat 50 rubles banknote (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ATranscaucasian_Commissariat_50_rubles_banknote_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "fb2ee6fd0a2390b27a21273ce967f79e1616dfac",
+    "bytes": 102930,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bony-zakavkazskogo-komissariata-piatdesiat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-odin-rubl",
+    "status": "uploaded",
+    "commons_title": "File:Don Republic Rostov-on-Don State Bank Branch 1 ruble banknote (1919) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ADon_Republic_Rostov-on-Don_State_Bank_Branch_1_ruble_banknote_%281919%29_-_Lyuban_Museum.jpg",
+    "sha1": "55bbd6633ec6dfa8c0f0ec8d7b957c8dec51c487",
+    "bytes": 94917,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-odin-rubl"
+  },
+  {
+    "slug": "znak-denezhnyi-tri-rublia-1",
+    "status": "uploaded",
+    "commons_title": "File:Don Republic Rostov-on-Don State Bank Branch 3 rubles banknote (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ADon_Republic_Rostov-on-Don_State_Bank_Branch_3_rubles_banknote_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "f64c051952fb053cf5e37b2517831a4ffaf3ea73",
+    "bytes": 100908,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-tri-rublia-1"
+  },
+  {
+    "slug": "znak-denezhnyi-piat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Don Republic Rostov-on-Don State Bank Branch 5 rubles banknote (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ADon_Republic_Rostov-on-Don_State_Bank_Branch_5_rubles_banknote_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "b0469dfa6d3576379dfeedb8ecbaa701d0e473a8",
+    "bytes": 104051,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-piat-rublei"
+  },
+  {
+    "slug": "marka-dengi-dvadtcat-kop",
+    "status": "uploaded",
+    "commons_title": "File:Don Republic Yermak 20 kopeks emergency stamp-money (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ADon_Republic_Yermak_20_kopeks_emergency_stamp-money_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "cf02f6ccbbb6673358f998c0c773839158d5b84a",
+    "bytes": 65367,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-dengi-dvadtcat-kop"
+  },
+  {
+    "slug": "znak-denezhnyi-piatdesiat-kopeek-1",
+    "status": "uploaded",
+    "commons_title": "File:Kuban Yekaterinodar Regional State Bank Branch 50 kopeks emergency note (1918) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AKuban_Yekaterinodar_Regional_State_Bank_Branch_50_kopeks_emergency_note_%281918%29_-_Lyuban_Museum.jpg",
+    "sha1": "22e6b7a3c59728e687d080ffd8dce86bf6763193",
+    "bytes": 53194,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-piatdesiat-kopeek-1"
+  },
+  {
+    "slug": "znak-denezhnyi-piat-tysiach-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Don Republic and South Russia 5000 rubles banknote (1919) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ADon_Republic_and_South_Russia_5000_rubles_banknote_%281919%29_-_Lyuban_Museum.jpg",
+    "sha1": "0d1a021176504a5f6286df28f441b32824f225aa",
+    "bytes": 88704,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-piat-tysiach-rublei"
+  },
+  {
+    "slug": "bilet-gosudarstvennyi-kaznacheiskii-sto-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Armed Forces of South Russia General Wrangel 100 rubles Treasury note (1920) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AArmed_Forces_of_South_Russia_General_Wrangel_100_rubles_Treasury_note_%281920%29_-_Lyuban_Museum.jpg",
+    "sha1": "c06e796f527a385ede353aa92a36ecf43fb40036",
+    "bytes": 86927,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-gosudarstvennyi-kaznacheiskii-sto-rublei"
+  },
+  {
+    "slug": "znak-kaznacheiskogo-sibirskogo-vremennogo-pravitelstva-tri-rublia",
+    "status": "uploaded",
+    "commons_title": "File:Siberian Provisional Government 3 rubles treasury note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ASiberian_Provisional_Government_3_rubles_treasury_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "d1bd588f5d5a3b4731d33bd97a4051ab6c1c8f15",
+    "bytes": 119050,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-kaznacheiskogo-sibirskogo-vremennogo-pravitelstva-tri-rublia"
+  },
+  {
+    "slug": "bona-sto-rublei",
+    "status": "uploaded",
+    "commons_title": "File:Chita State Bank Branch Ataman Semyonov 100 rubles emergency note (1920) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AChita_State_Bank_Branch_Ataman_Semyonov_100_rubles_emergency_note_%281920%29_-_Lyuban_Museum.jpg",
+    "sha1": "36913a33811e95f74d3c36a96d100554a3adc6e6",
+    "bytes": 105209,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bona-sto-rublei"
+  },
+  {
+    "slug": "null-1-8-1",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 500 rubles State Credit Note Pyatakovka (1918) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_500_rubles_State_Credit_Note_Pyatakovka_%281918%29_-_Orsha_Museum.jpg",
+    "sha1": "d87904d481e92810c0e113f9e4e6350784d060fd",
+    "bytes": 121664,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/null-1-8-1"
+  },
+  {
+    "slug": "bilet-kreditnyi-gosudarstvennyi-desiat-rublei-1",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 10 rubles State Credit Note 1918 type (1919) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_10_rubles_State_Credit_Note_1918_type_%281919%29_-_Lyuban_Museum.jpg",
+    "sha1": "36cb8cdbef1ae0f7377dc2c0aba7ec99f6f831bb",
+    "bytes": 42247,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-gosudarstvennyi-desiat-rublei-1"
+  },
+  {
+    "slug": "bilet-kreditnyi-gosudarstvennyi-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 50 rubles State Credit Note 1918 type (1919) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_50_rubles_State_Credit_Note_1918_type_%281919%29_-_Lyuban_Museum.jpg",
+    "sha1": "d867526aed27d63d3afb26ffe40bcd9b4d1167f8",
+    "bytes": 110019,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-gosudarstvennyi-piatdesiat-rublei"
+  },
+  {
+    "slug": "bilet-kreditnyi-gosudarstvennyi-desiat-tysiach-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 10000 rubles State Credit Note 1918 type (1919) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_10000_rubles_State_Credit_Note_1918_type_%281919%29_-_Lyuban_Museum.jpg",
+    "sha1": "ac9205082461cfbe1539b8f386f93d51e0075104",
+    "bytes": 99913,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-gosudarstvennyi-desiat-tysiach-rublei"
+  },
+  {
+    "slug": "znak-raschetnyi-dva-rublia",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 2 rubles Sovznak currency note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_2_rubles_Sovznak_currency_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "7be01c6c8d81a77d703e3b959888af4ff3df8649",
+    "bytes": 209803,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-dva-rublia"
+  },
+  {
+    "slug": "znak-raschetnyi-tri-rublia",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 3 rubles Sovznak currency note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_3_rubles_Sovznak_currency_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "d748dd29eea1b4538e9c7d2b957003aaeb6d911b",
+    "bytes": 204506,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-tri-rublia"
+  },
+  {
+    "slug": "znak-raschetnyi-piatnadtcat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 15 rubles Sovznak currency note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_15_rubles_Sovznak_currency_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "927802de80869919d2e4f04078da8fb0e9f85717",
+    "bytes": 142356,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-piatnadtcat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-tridtcat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 30 rubles Sovznak currency note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_30_rubles_Sovznak_currency_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "4d6ae1d4356ea30613d5e32c72d453ebe7c9d703",
+    "bytes": 144092,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-tridtcat-rublei"
+  },
+  {
+    "slug": "znak-raschetnyi-shestdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 60 rubles Sovznak currency note (1919) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_60_rubles_Sovznak_currency_note_%281919%29_-_Orsha_Museum.jpg",
+    "sha1": "75e5e82ccc44d245826bbef91d69b113e7f1f463",
+    "bytes": 116712,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-shestdesiat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-raschetnyi-znak-rossiiskoi-sotcialisticheskoi-federativnoi-sovetskoi-respubliki-1000-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 1000 rubles Sovznak currency note (1919) - Klichau Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_1000_rubles_Sovznak_currency_note_%281919%29_-_Klichau_Museum.jpg",
+    "sha1": "4d71387c2ca2362c061ae863134de2fb44751e89",
+    "bytes": 83094,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-raschetnyi-znak-rossiiskoi-sotcialisticheskoi-federativnoi-sovetskoi-respubliki-1000-rublei"
+  },
+  {
+    "slug": "kupjura-grashovaja-5000-ruble",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 5000 rubles Sovznak reverse multilingual motto (1919) - Svislach Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_5000_rubles_Sovznak_reverse_multilingual_motto_%281919%29_-_Svislach_Museum.jpg",
+    "sha1": "79a46e0724a9348253aecc1da7f1894297221de6",
+    "bytes": 36946,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/kupjura-grashovaja-5000-ruble"
+  },
+  {
+    "slug": "znak-raschetnyi-rsfsr-dvdtcat-piat-tysiach-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 25000 rubles Sovznak hyperinflation note (1921) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_25000_rubles_Sovznak_hyperinflation_note_%281921%29_-_Lyuban_Museum.jpg",
+    "sha1": "331a62ed7137af02b3a80a0c1873a59449a8ebcd",
+    "bytes": 77763,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-rsfsr-dvdtcat-piat-tysiach-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-odin-rubl-2",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 1 ruble State Currency Note 1922 issue - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_1_ruble_State_Currency_Note_1922_issue_-_Lyuban_Museum.jpg",
+    "sha1": "162477639162594c228e804f91989eb504f6e3dc",
+    "bytes": 69399,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-odin-rubl-2"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-dvdtcat-piat-rublei-1",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 25 rubles stamp-format currency note (1922) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_25_rubles_stamp-format_currency_note_%281922%29_-_Lyuban_Museum.jpg",
+    "sha1": "39af963c25728f4438fdf4bac296be02ec92ce29",
+    "bytes": 80097,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-dvdtcat-piat-rublei-1"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-dvadtcat-piat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 25 rubles State Currency Note horizontal issue (1922) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_25_rubles_State_Currency_Note_horizontal_issue_%281922%29_-_Orsha_Museum.jpg",
+    "sha1": "c7f1668b28aabe47e2f0c7274d2e248a2e3c10df",
+    "bytes": 116932,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-dvadtcat-piat-rublei"
+  },
+  {
+    "slug": "null-1-85",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 50 rubles State Currency Note horizontal issue (1922) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_50_rubles_State_Currency_Note_horizontal_issue_%281922%29_-_Lyuban_Museum.jpg",
+    "sha1": "684edba68e3d9997bba3c0fee6164ea15ca09b97",
+    "bytes": 102865,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/null-1-85"
+  },
+  {
+    "slug": "null-1-2-2",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 50 rubles vertical stamp-format currency note (1922) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_50_rubles_vertical_stamp-format_currency_note_%281922%29_-_Orsha_Museum.jpg",
+    "sha1": "0cad7e56af94534df5689b7caae3d966876db48c",
+    "bytes": 130112,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/null-1-2-2"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-sto-rublei",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 100 rubles State Currency Note reverse (1922) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_100_rubles_State_Currency_Note_reverse_%281922%29_-_Orsha_Museum.jpg",
+    "sha1": "88a0b36dcbc87b0a07e1bfd880aaaf25bb77e0c5",
+    "bytes": 131034,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-sto-rublei"
+  },
+  {
+    "slug": "marka-gerbovaia-odin-rubl",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 1 ruble official revenue stamp Gerbovaya marka (1922) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_1_ruble_official_revenue_stamp_Gerbovaya_marka_%281922%29_-_Lyuban_Museum.jpg",
+    "sha1": "6dc4382273826c31c8a125d8d33f573a07ff9a31",
+    "bytes": 78463,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-gerbovaia-odin-rubl"
+  },
+  {
+    "slug": "marka-25-r-vserossijiskiji-komitet-pomozchi-invalidam-vojini-pri-vcik-sovetov",
+    "status": "uploaded",
+    "commons_title": "File:RSFSR 25 rubles charity stamp All-Russian Committee for Aid to War Invalids (1923) - Brest Fortress Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ARSFSR_25_rubles_charity_stamp_All-Russian_Committee_for_Aid_to_War_Invalids_%281923%29_-_Brest_Fortress_Museum.jpg",
+    "sha1": "bdfa96f212792789166392bbe7236f66ec105b0b",
+    "bytes": 39122,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/marka-25-r-vserossijiskiji-komitet-pomozchi-invalidam-vojini-pri-vcik-sovetov"
+  },
+  {
+    "slug": "piatdesiat-kopeek",
+    "status": "uploaded",
+    "commons_title": "File:USSR 50 kopeks small-change currency note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_50_kopeks_small-change_currency_note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "55d770e1af08de5215cf5ea71cde0a74eb924973",
+    "bytes": 82092,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/piatdesiat-kopeek"
+  },
+  {
+    "slug": "znak-raschetnyi-gosudarstvennyi-piat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:USSR 5 rubles State Currency Note (1923) - Orsha Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_5_rubles_State_Currency_Note_%281923%29_-_Orsha_Museum.jpg",
+    "sha1": "5a388f2b5fa9365d0ef5b51b2318db329c510246",
+    "bytes": 119590,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-raschetnyi-gosudarstvennyi-piat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-dvdtcat-piat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:USSR 25 rubles State Currency Note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_25_rubles_State_Currency_Note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "d9a523ba07fc7dc3e7d925867c646a25aee33ce4",
+    "bytes": 104346,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-dvdtcat-piat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-piatdesiat-rublei-1",
+    "status": "uploaded",
+    "commons_title": "File:USSR 50 rubles State Currency Note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_50_rubles_State_Currency_Note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "66b9221e939337778aeeca2ee44af9f8b017bb68",
+    "bytes": 103030,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-piatdesiat-rublei-1"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-dvesti-piatdesiat-rublei",
+    "status": "uploaded",
+    "commons_title": "File:USSR 250 rubles State Currency Note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_250_rubles_State_Currency_Note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "4307a7e7046d2bb566c27d2b28a68e6a9518e70f",
+    "bytes": 109140,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-dvesti-piatdesiat-rublei"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-piatsot-rublei-1",
+    "status": "uploaded",
+    "commons_title": "File:USSR 500 rubles State Currency Note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_500_rubles_State_Currency_Note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "15c0ccd6ded8f718f40dae0b44995c2bfd599114",
+    "bytes": 109322,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-piatsot-rublei-1"
+  },
+  {
+    "slug": "znak-denezhnyi-gosudarstvennyi-tysiacha-rublei",
+    "status": "uploaded",
+    "commons_title": "File:USSR 1000 rubles State Currency Note (1923) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_1000_rubles_State_Currency_Note_%281923%29_-_Lyuban_Museum.jpg",
+    "sha1": "2251f132359487eba948857dacbb474736058edf",
+    "bytes": 115197,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/znak-denezhnyi-gosudarstvennyi-tysiacha-rublei"
+  },
+  {
+    "slug": "bilet-gosudarstvennyi-kaznacheiskii-piat-rublei-1",
+    "status": "uploaded",
+    "commons_title": "File:USSR 5 rubles State Treasury Note worker portrait (1925) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AUSSR_5_rubles_State_Treasury_Note_worker_portrait_%281925%29_-_Lyuban_Museum.jpg",
+    "sha1": "4275968ee856abb80ece0bcb5c9731ea28461870",
+    "bytes": 79088,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-RU-exempt}}",
+    "source_url": "https://dkmf.by/catalog/bilet-gosudarstvennyi-kaznacheiskii-piat-rublei-1"
+  },
+  {
+    "slug": "bilet-imperskogo-banka-ein-tausend-mark",
+    "status": "uploaded",
+    "commons_title": "File:German Empire 1000 Mark Reichsbanknote (21 April 1910) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AGerman_Empire_1000_Mark_Reichsbanknote_%2821_April_1910%29_-_Lyuban_Museum.jpg",
+    "sha1": "20f99f4f3687b0cf9ed137a0128259dbdcfa05b6",
+    "bytes": 101522,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-GermanGov}}",
+    "source_url": "https://dkmf.by/catalog/bilet-imperskogo-banka-ein-tausend-mark"
+  },
+  {
+    "slug": "bilet-kreditnyi-gosudarstvennyi-zwei-mark",
+    "status": "uploaded",
+    "commons_title": "File:German Empire 2 Mark Darlehnskassenschein wartime banknote (12 August 1914) - Lyuban Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3AGerman_Empire_2_Mark_Darlehnskassenschein_wartime_banknote_%2812_August_1914%29_-_Lyuban_Museum.jpg",
+    "sha1": "60ab03359315defcb17ca449bd18801aee6e0e73",
+    "bytes": 105367,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-GermanGov}}",
+    "source_url": "https://dkmf.by/catalog/bilet-kreditnyi-gosudarstvennyi-zwei-mark"
+  },
+  {
+    "slug": "banknota-500-zlotih",
+    "status": "uploaded",
+    "commons_title": "File:Bank Polski 500 zlotys banknote obverse and reverse (1919) - Kosciuszko Museum.jpg",
+    "commons_url": "https://commons.wikimedia.org/wiki/File%3ABank_Polski_500_zlotys_banknote_obverse_and_reverse_%281919%29_-_Kosciuszko_Museum.jpg",
+    "sha1": "e01131cc4e605ba016d925d00759a68ecd195c2c",
+    "bytes": 69699,
+    "license": "{{PD-scan|PD-US-expired}}\n{{PD-Poland-exempt}}",
+    "source_url": "https://dkmf.by/catalog/banknota-500-zlotih"
+  }
+]
