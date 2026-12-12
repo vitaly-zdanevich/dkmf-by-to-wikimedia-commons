@@ -73,57 +73,68 @@ def main() -> None:
 	titles = [str(r['commons_title']) for r in uploaded]
 	missing_files: list[str] = []
 	warnings: list[tuple[str, str]] = []
-	all_cats: set[str] = set()
+	cat_to_files: dict[str, list[str]] = {}
 
-	for i in range(0, len(titles), 40):
-		chunk = titles[i:i + 40]
-		res = requests.post(
-			API_URL,
-			headers=headers,
-			data={
-				'action': 'query',
-				'format': 'json',
-				'titles': '|'.join(chunk),
-				'prop': 'categories',
-				'cllimit': 'max',
-			},
-			timeout=40,
-		).json()
-		for p in res['query']['pages'].values():
-			t = p['title']
-			if 'missing' in p:
-				missing_files.append(t)
-				continue
-			for c in p.get('categories', []):
-				ct = c['title']
-				all_cats.add(ct)
-				low = ct.lower()
-				if any(k in low for k in WARNING_SUBSTRINGS) and 'files with no machine-readable' not in low:
-					warnings.append((t, ct))
+	for i in range(0, len(titles), 20):
+		chunk = titles[i:i + 20]
+		params: dict[str, str] = {
+			'action': 'query',
+			'format': 'json',
+			'titles': '|'.join(chunk),
+			'prop': 'categories',
+			'cllimit': 'max',
+		}
+		while True:
+			res = requests.post(API_URL, headers=headers, data=params, timeout=40).json()
+			for p in res['query']['pages'].values():
+				t = p['title']
+				if 'missing' in p:
+					if t not in missing_files:
+						missing_files.append(t)
+					continue
+				for c in p.get('categories', []):
+					ct = c['title']
+					files_for_cat = cat_to_files.setdefault(ct, [])
+					if t not in files_for_cat:
+						files_for_cat.append(t)
+					low = ct.lower()
+					if any(k in low for k in WARNING_SUBSTRINGS) and 'files with no machine-readable' not in low:
+						pair = (t, ct)
+						if pair not in warnings:
+							warnings.append(pair)
+			if 'continue' not in res:
+				break
+			params.update(res['continue'])
+			time.sleep(0.3)
 		time.sleep(0.4)
 
-	cat_list = sorted(all_cats)
+	cat_list = sorted(cat_to_files)
 	redlinks: list[str] = []
 	soft_redirs: list[str] = []
 	for i in range(0, len(cat_list), 40):
 		chunk = cat_list[i:i + 40]
-		res = requests.post(
-			API_URL,
-			headers=headers,
-			data={
-				'action': 'query',
-				'format': 'json',
-				'titles': '|'.join(chunk),
-				'prop': 'templates',
-				'tltemplates': 'Template:Category redirect',
-			},
-			timeout=40,
-		).json()
-		for p in res['query']['pages'].values():
-			if 'missing' in p:
-				redlinks.append(p['title'])
-			elif p.get('templates'):
-				soft_redirs.append(p['title'])
+		params = {
+			'action': 'query',
+			'format': 'json',
+			'titles': '|'.join(chunk),
+			'prop': 'info|templates',
+			'tltemplates': 'Template:Category redirect',
+			'tllimit': 'max',
+		}
+		while True:
+			res = requests.post(API_URL, headers=headers, data=params, timeout=40).json()
+			for p in res['query']['pages'].values():
+				ct = p['title']
+				if 'missing' in p:
+					if ct not in redlinks:
+						redlinks.append(ct)
+				elif p.get('templates') or 'redirect' in p:
+					if ct not in soft_redirs:
+						soft_redirs.append(ct)
+			if 'continue' not in res:
+				break
+			params.update(res['continue'])
+			time.sleep(0.3)
 		time.sleep(0.4)
 
 	# Shared category info & User talk check
@@ -156,6 +167,13 @@ def main() -> None:
 		f'soft_redirs={len(soft_redirs)} {soft_redirs[:15]}',
 		flush=True,
 	)
+	for ct in redlinks:
+		print(f'REDLINK DETAIL: {ct} -> {cat_to_files.get(ct, [])}', flush=True)
+	for ct in soft_redirs:
+		print(f'SOFT REDIR DETAIL: {ct} -> {cat_to_files.get(ct, [])}', flush=True)
+
+	if dup_titles or dup_sha1s or bad_sha1s or missing_files or warnings or redlinks or soft_redirs:
+		raise SystemExit(1)
 
 
 if __name__ == '__main__':
