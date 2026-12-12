@@ -152,7 +152,7 @@ def evaluate_rights(
 			return RightsDecision(
 				eligible=True,
 				reason='Belarus official exemption (Art. 7(2)) + US expired publication',
-				license_wikitext=f'{{{{{wrapper}|PD-BY-exempt}}}}\n{{{{PD-US-expired}}}}',
+				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{PD-BY-exempt}}}}',
 				latest_creation_year=latest_year,
 				verified_death_year=None,
 			)

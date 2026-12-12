@@ -289,7 +289,7 @@ def test_rights_belarus_official_exempt_and_unpublished_anonymous() -> None:
 		current_year=2026,
 	)
 	assert dec_exempt.eligible
-	assert dec_exempt.license_wikitext == '{{PD-scan|PD-BY-exempt}}\n{{PD-US-expired}}'
+	assert dec_exempt.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-BY-exempt}}'
 
 	rec_1995 = dkmf_client.parse_exhibit_json(
 		{
