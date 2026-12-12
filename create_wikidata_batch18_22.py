@@ -303,8 +303,21 @@ def main() -> None:
 				},
 				'claims': claims,
 			}
-			new_item = pywikibot.ItemPage(repo)
-			new_item.editEntity(payload, summary=f'Create artwork item from State Catalog of the Museum Fund of the Republic of Belarus ({spec["source_url"]})')
+			for attempt in range(1, 7):
+				try:
+					new_item = pywikibot.ItemPage(repo)
+					new_item.editEntity(
+						payload,
+						summary=f'Create artwork item from State Catalog of the Museum Fund of the Republic of Belarus ({spec["source_url"]})',
+					)
+					break
+				except Exception as exc:
+					if 'maxlag' in str(exc).lower() and attempt < 6:
+						wait_s = 30 * attempt
+						print(f'[{idx}/{len(ITEMS)}] Wikidata maxlag spike (attempt {attempt}/6); waiting {wait_s}s...', flush=True)
+						time.sleep(wait_s)
+						continue
+					raise
 			qid = new_item.getID()
 			print(f'[{idx}/{len(ITEMS)}] CREATED {qid} ({spec["label_en"]})', flush=True)
 			time.sleep(1.0)
