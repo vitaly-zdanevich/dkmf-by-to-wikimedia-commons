@@ -5,15 +5,15 @@
 
 Cultural preservation tools for curating, legally verifying, deduplicating, archiving, and uploading eligible public-domain two-dimensional museum artifacts from the [State Catalog of the Museum Fund of the Republic of Belarus (`dkmf.by`)](https://dkmf.by) to Wikimedia Commons, with Wikidata linking and Wikipedia integration.
 
-- **Wikimedia Commons category:** [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) (987 files total)
+- **Wikimedia Commons category:** [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) (1,301 files total)
 - **Wikidata database item:** [`Q142420441`](https://www.wikidata.org/wiki/Q142420441)
 
 ## Verified Results
 
-- **Wikimedia Commons uploads:** 791 unique verified flat 2D public-domain artifacts across 27 batches (`84.78 MiB`), all visually inspected and SHA-1 deduplicated, bringing [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) to 987 files (including backfilled pre-existing `dkmf.by` uploads).
-- **Global live Commons audit ([`audit_all_batches.py`](audit_all_batches.py)):** `checked=791`, `missing_files=0`, `warnings=0`, `redlinks=0`, `soft_redirs=0`, `dup_titles=0`, `dup_sha1s=0`.
+- **Wikimedia Commons uploads:** 1,105 unique verified flat 2D public-domain artifacts across 33 batches (`123.21 MiB`), all visually inspected on contact sheets and SHA-1 deduplicated, bringing [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) to 1,301 files (including backfilled pre-existing `dkmf.by` uploads).
+- **Global live Commons audit ([`audit_all_batches.py`](audit_all_batches.py)):** `checked=1105`, `total_mib=123.21`, `missing_files=0`, `warnings=0`, `redlinks=0`, `soft_redirs=0`, `dup_titles=0`, `dup_sha1s=0`.
 - **Wikidata:** 88 items created or linked (`Q142420441` for the State Catalog + 87 unique exhibit/artwork QIDs linked to Commons uploads).
-- **Wikipedia embeds:** 109 article integrations across 7 languages (`be`: 57, `be-tarask`: 20, `ru`: 15, `pl`: 8, `en`: 7, `uk`: 1, `de`: 1).
+- **Wikipedia embeds:** 201 article integrations across 8 languages (`be`: 94, `be-tarask`: 42, `ru`: 21, `en`: 17, `pl`: 16, `uk`: 4, `de`: 4, `lt`: 3).
 
 ## Key Rules Implemented
 
@@ -21,11 +21,11 @@ Cultural preservation tools for curating, legally verifying, deduplicating, arch
 - **Per-file legal eligibility gate ([`rights.py`](rights.py)):**
   - Excludes 3D museum species (sculptures, coins, furniture, weapons, clothing, ceramics, etc.) because modern museum photography of 3D objects carries separate copyright.
   - Requires explicit visual 2D faithful-reproduction verification even inside 2D species (`zhivopis`, `grafika`, `grafika-prikladnaja`, `fotodokumenti`, `dokumenti`, `pechatnie-izdanija`, `rukopisi`, `bonistika`).
-  - Enforces dual-jurisdiction public domain status in **Belarus** (accounting for the non-retroactive 19 November 2024 extension from life+50 to life+70) and the **United States** (pre-1931 publication or URAA-safe death year `<= 1946` before Belarus's 12 December 1997 URAA date; or `>120` years for anonymous works).
+  - Enforces dual-jurisdiction public domain status in **Belarus** / country of origin (accounting for Belarus's non-retroactive 19 November 2024 extension from life+50 to life+70, pre-1931 anonymous publications under `PD-Belarus` / `PD-Russia-expired` / `PD-anon-70-EU`, and official/currency exemptions `PD-BY-exempt` / `PD-RU-exempt` / `PD-Poland-exempt` / `PD-UA-exempt` / `PD-GermanGov`) and the **United States** (pre-1931 publication or URAA-safe death year `<= 1946` before Belarus's 12 December 1997 URAA date; or `>120` years for anonymous works).
 - **SHA-1 deduplication ([`commons_ops.py`](commons_ops.py)):** Computes each downloaded file's SHA-1 digest and queries the MediaWiki `allimages` API before uploading.
 - **Shared Commons category:** Every uploaded file and existing `dkmf.by`-sourced file belongs to [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus).
 - **Descriptive filenames and full multilingual metadata:** Replaces raw UUID filenames with descriptive titles and preserves Belarusian, Russian, and English descriptions, museum attribution, dimensions, materials, techniques, dating, condition, and source URLs.
-- **Upload, Wikidata, and Wikipedia receipts:** JSON receipts (`batch1_receipts.json`–`batch27_receipts.json`, `wikidata_batch12_14_receipts.json`, `wikidata_batch18_22_receipts.json`, `wikipedia_wave2_receipts.json`, `wikipedia_wave3_multilang_receipts.json`) record every uploaded Commons filename, SHA-1 checksum, byte size, license tag, Wikidata QID, Wikipedia target, and `dkmf.by` source URL.
+- **Upload, Wikidata, and Wikipedia receipts:** JSON receipts (`batch1_receipts.json`–`batch33_receipts.json`, `wikidata_batch12_14_receipts.json`, `wikidata_batch18_22_receipts.json`, `wikipedia_wave2_receipts.json`, `wikipedia_wave3_multilang_receipts.json`, `wikipedia_wave4_receipts.json`, `wikipedia_wave5_receipts.json`) record every uploaded Commons filename, SHA-1 checksum, byte size, license tag, Wikidata QID, Wikipedia target, and `dkmf.by` source URL.
 
 ## Usage
 
