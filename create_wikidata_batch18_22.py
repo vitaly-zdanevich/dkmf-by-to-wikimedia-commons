@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 from commons_ops import DEFAULT_PYWIKIBOT_DIR
+from wikidata_ops import get_wikidata_repo
 
 
 ITEMS: list[dict[str, Any]] = [
@@ -258,9 +259,7 @@ def main() -> None:
 	os.environ['PYWIKIBOT_DIR'] = str(DEFAULT_PYWIKIBOT_DIR)
 	import pywikibot
 
-	wd_site = pywikibot.Site('wikidata', 'wikidata')
-	wd_site.login()
-	repo = wd_site.data_repository()
+	repo = get_wikidata_repo()
 	commons_site = pywikibot.Site('commons', 'commons')
 	commons_site.login()
 
