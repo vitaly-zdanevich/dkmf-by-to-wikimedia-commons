@@ -5,8 +5,15 @@
 
 Cultural preservation tools for curating, legally verifying, deduplicating, archiving, and uploading eligible public-domain two-dimensional museum artifacts from the [State Catalog of the Museum Fund of the Republic of Belarus (`dkmf.by`)](https://dkmf.by) to Wikimedia Commons, with Wikidata linking and Wikipedia integration.
 
-- **Wikimedia Commons category:** [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus)
+- **Wikimedia Commons category:** [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) (987 files total)
 - **Wikidata database item:** [`Q142420441`](https://www.wikidata.org/wiki/Q142420441)
+
+## Verified Results
+
+- **Wikimedia Commons uploads:** 791 unique verified flat 2D public-domain artifacts across 27 batches (`84.78 MiB`), all visually inspected and SHA-1 deduplicated, bringing [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus) to 987 files (including backfilled pre-existing `dkmf.by` uploads).
+- **Global live Commons audit ([`audit_all_batches.py`](audit_all_batches.py)):** `checked=791`, `missing_files=0`, `warnings=0`, `redlinks=0`, `soft_redirs=0`, `dup_titles=0`, `dup_sha1s=0`.
+- **Wikidata:** 88 items created or linked (`Q142420441` for the State Catalog + 87 unique exhibit/artwork QIDs linked to Commons uploads).
+- **Wikipedia embeds:** 109 article integrations across 7 languages (`be`: 57, `be-tarask`: 20, `ru`: 15, `pl`: 8, `en`: 7, `uk`: 1, `de`: 1).
 
 ## Key Rules Implemented
 
@@ -18,7 +25,7 @@ Cultural preservation tools for curating, legally verifying, deduplicating, arch
 - **SHA-1 deduplication ([`commons_ops.py`](commons_ops.py)):** Computes each downloaded file's SHA-1 digest and queries the MediaWiki `allimages` API before uploading.
 - **Shared Commons category:** Every uploaded file and existing `dkmf.by`-sourced file belongs to [`Category:State Catalog of the Museum Fund of the Republic of Belarus`](https://commons.wikimedia.org/wiki/Category:State_Catalog_of_the_Museum_Fund_of_the_Republic_of_Belarus).
 - **Descriptive filenames and full multilingual metadata:** Replaces raw UUID filenames with descriptive titles and preserves Belarusian, Russian, and English descriptions, museum attribution, dimensions, materials, techniques, dating, condition, and source URLs.
-- **Upload receipts:** JSON receipts (`batch1_receipts.json`–`batch6_receipts.json`) record every uploaded Commons filename, SHA-1 checksum, byte size, license tag, Wikidata QID, and `dkmf.by` source URL.
+- **Upload, Wikidata, and Wikipedia receipts:** JSON receipts (`batch1_receipts.json`–`batch27_receipts.json`, `wikidata_batch12_14_receipts.json`, `wikidata_batch18_22_receipts.json`, `wikipedia_wave2_receipts.json`, `wikipedia_wave3_multilang_receipts.json`) record every uploaded Commons filename, SHA-1 checksum, byte size, license tag, Wikidata QID, Wikipedia target, and `dkmf.by` source URL.
 
 ## Usage
 
@@ -39,6 +46,19 @@ Dry-run or apply category backfill for existing Commons files citing `dkmf.by`:
 ```bash
 sg vitaly -c 'python3 backfill_category.py --dry-run'
 sg vitaly -c 'python3 backfill_category.py --apply --throttle 1.5'
+```
+
+Run the global live Wikimedia Commons audit across all uploaded batches:
+
+```bash
+sg vitaly -c 'python3 audit_all_batches.py'
+```
+
+Dry-run or apply soft category redirect cleanup on uploaded files:
+
+```bash
+sg vitaly -c 'python3 fix_soft_category_redirects.py --dry-run'
+sg vitaly -c 'python3 fix_soft_category_redirects.py'
 ```
 
 ## License
