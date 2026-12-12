@@ -370,3 +370,83 @@ def test_wikidata_claim_target_exists() -> None:
 	assert wikidata_ops.claim_target_exists(item, 'P18', 'Example.jpg')
 	assert wikidata_ops.claim_target_exists(item, 'P856', 'https://dkmf.by')
 	assert not wikidata_ops.claim_target_exists(item, 'P999', 'anything')
+
+
+def test_rights_pre_1931_anonymous_published_and_exempt_tags() -> None:
+	postcard_shape = {
+		'Name': 'Открытки',
+		'NameBe': 'Паштоўкі',
+		'Species': {'Url': 'grafika-prikladnaja', 'Name': 'Графика прикладная', 'NameBe': 'Графіка прыкладная', 'TypeName': 'Выяўленчая'},
+	}
+	rec_1916 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': postcard_shape,
+			'CreatingTimes': [{'StartYear': 1916, 'EndYear': 1916, 'IsSupposably': False, 'PeriodString': '1916'}],
+		}
+	)
+	dec_by = rights.evaluate_rights(
+		rec_1916,
+		visual_2d_verified=True,
+		anonymous_published_country='BY',
+		current_year=2026,
+	)
+	assert dec_by.eligible
+	assert dec_by.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Belarus}}'
+
+	dec_ru = rights.evaluate_rights(
+		rec_1916,
+		visual_2d_verified=True,
+		anonymous_published_country='RU',
+		current_year=2026,
+	)
+	assert dec_ru.eligible
+	assert dec_ru.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Russia-expired}}'
+
+	dec_eu = rights.evaluate_rights(
+		rec_1916,
+		visual_2d_verified=True,
+		anonymous_published_country='EU',
+		current_year=2026,
+	)
+	assert dec_eu.eligible
+	assert dec_eu.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-anon-70-EU}}'
+
+	# Unpublished anonymous 1916 work must still be rejected.
+	dec_unpub = rights.evaluate_rights(
+		rec_1916,
+		visual_2d_verified=True,
+		anonymous_published_country='BY',
+		published_pre_cutoff=False,
+		current_year=2026,
+	)
+	assert not dec_unpub.eligible
+
+	# Post-1930 anonymous published work must be rejected under US cutoff.
+	rec_1935 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': postcard_shape,
+			'CreatingTimes': [{'StartYear': 1935, 'EndYear': 1935, 'IsSupposably': False, 'PeriodString': '1935'}],
+		}
+	)
+	dec_1935 = rights.evaluate_rights(
+		rec_1935,
+		visual_2d_verified=True,
+		anonymous_published_country='BY',
+		current_year=2026,
+	)
+	assert not dec_1935.eligible
+
+	# Non-Belarusian official exempt tag (e.g. Polish/Russian pre-1931 banknote or stamp).
+	dec_pl_exempt = rights.evaluate_rights(
+		rec_1916,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-Poland-exempt',
+		current_year=2026,
+	)
+	assert dec_pl_exempt.eligible
+	assert dec_pl_exempt.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Poland-exempt}}'

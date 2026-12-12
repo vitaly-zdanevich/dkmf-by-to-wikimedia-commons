@@ -47,6 +47,27 @@ BELARUS_PRE_EXTENSION_MAX_DEATH_YEAR = 1973
 # died in or before 1946 were already PD in Belarus on 12 December 1997.
 BELARUS_URAA_SAFE_MAX_DEATH_YEAR = 1946
 
+# Commons official-exemption tags permitted alongside PD-US-expired for pre-1931
+# banknotes, state documents, and postage stamps by issuing jurisdiction.
+ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
+	'PD-BY-exempt',
+	'PD-RU-exempt',
+	'PD-Poland-exempt',
+	'PD-UA-exempt',
+	'PD-GermanGov',
+})
+
+# Source-country Commons tags for genuinely anonymous/pseudonymous works
+# lawfully published before the US 95-year cutoff (<= 1930 in 2026):
+# - BY: Belarus Law 262-Z Art. 20(3) pre-2024 non-retroactive (50 yr pma/pub)
+# - RU: Russian Civil Code Art. 1281 (50 yr after anonymous pub before 1943)
+# - EU: EU Directive 2006/116/EC Art. 1(3) (70 yr after lawful publication)
+ANONYMOUS_PUBLISHED_COUNTRY_TAGS = {
+	'BY': 'PD-Belarus',
+	'RU': 'PD-Russia-expired',
+	'EU': 'PD-anon-70-EU',
+}
+
 
 @dataclass(frozen=True)
 class RightsDecision:
@@ -102,6 +123,8 @@ def evaluate_rights(
 	author_death_years: dict[str, int] | None = None,
 	allow_anonymous_override: bool = False,
 	is_belarus_official_exempt: bool = False,
+	official_exempt_tag: str = 'PD-BY-exempt',
+	anonymous_published_country: str = '',
 	published_pre_cutoff: bool = True,
 	current_year: int | None = None,
 ) -> RightsDecision:
@@ -114,9 +137,14 @@ def evaluate_rights(
 	- author_death_years: Mapping of each named author string in record.authors
 	  to a verified death year (e.g. sourced from Wikidata/biographical data).
 	- allow_anonymous_override: True when an item has no named author (or only
-	  a studio/publisher) and creation/publication is safely over 120 years ago.
-	- is_belarus_official_exempt: True only for Belarusian official documents,
-	  state symbols, or banknotes exempt under Belarus Law Art. 7(2).
+	  a studio/publisher imprint) rather than an individual author.
+	- is_belarus_official_exempt: True only for official state documents,
+	  banknotes, or postage signs exempt in their source jurisdiction.
+	- official_exempt_tag: Commons exemption template paired with PD-US-expired
+	  when `is_belarus_official_exempt` is True (defaults to `PD-BY-exempt`).
+	- anonymous_published_country: Source jurisdiction code (`BY`, `RU`, or `EU`)
+	  for genuinely anonymous works lawfully published on or before the US
+	  expiration cutoff (`<= current_year - 96`).
 	- published_pre_cutoff: Whether the item was published/circulated by its
 	  recorded creation year (True for prints, postcards, banknotes, published
 	  photographs, and pre-cutoff exhibited paintings; set False for unpublished
@@ -147,18 +175,26 @@ def evaluate_rights(
 		)
 
 	if is_belarus_official_exempt:
+		if official_exempt_tag not in ALLOWED_OFFICIAL_EXEMPT_TAGS:
+			return RightsDecision(
+				eligible=False,
+				reason=f'unsupported official exempt tag: {official_exempt_tag}',
+				license_wikitext='',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
 		us_cutoff = now_year - 96
 		if latest_year is not None and latest_year <= us_cutoff:
 			return RightsDecision(
 				eligible=True,
-				reason='Belarus official exemption (Art. 7(2)) + US expired publication',
-				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{PD-BY-exempt}}}}',
+				reason=f'Official exemption ({official_exempt_tag}) + US expired publication',
+				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{{official_exempt_tag}}}}}',
 				latest_creation_year=latest_year,
 				verified_death_year=None,
 			)
 		return RightsDecision(
 			eligible=False,
-			reason='Belarus official exempt item lacks confirmed pre-cutoff US PD status',
+			reason='Official exempt item lacks confirmed pre-cutoff US PD status',
 			license_wikitext='',
 			latest_creation_year=latest_year,
 			verified_death_year=None,
@@ -209,7 +245,7 @@ def evaluate_rights(
 			verified_death_year=max_death,
 		)
 
-	# Case 2: Anonymous / unattributed 2D work -> strict >120-year + US cutoff rule.
+	# Case 2: Anonymous / unattributed 2D work.
 	if date_error or latest_year is None:
 		return RightsDecision(
 			eligible=False,
@@ -219,20 +255,50 @@ def evaluate_rights(
 			verified_death_year=None,
 		)
 
-	max_anonymous_year = now_year - 121  # 1905 in 2026 (>120 years old)
-	if latest_year > max_anonymous_year:
+	if not published_pre_cutoff:
 		return RightsDecision(
 			eligible=False,
-			reason=f'anonymous/unattributed work year {latest_year} is newer than {max_anonymous_year}',
+			reason='unpublished anonymous work requires explicit publication/URAA verification',
 			license_wikitext='',
 			latest_creation_year=latest_year,
 			verified_death_year=None,
 		)
 
-	if not published_pre_cutoff:
+	# Case 2a: Pre-US-cutoff (<= 1930 in 2026) genuinely anonymous published work
+	# in a verified jurisdiction whose anonymous publication term has expired.
+	if anonymous_published_country:
+		country_tag = ANONYMOUS_PUBLISHED_COUNTRY_TAGS.get(anonymous_published_country)
+		if not country_tag:
+			return RightsDecision(
+				eligible=False,
+				reason=f'unsupported anonymous published country: {anonymous_published_country}',
+				license_wikitext='',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
+		us_cutoff = now_year - 96
+		if latest_year <= us_cutoff:
+			return RightsDecision(
+				eligible=True,
+				reason=f'anonymous published work ({anonymous_published_country}) dated <= {latest_year} (<= US cutoff {us_cutoff})',
+				license_wikitext=f'{{{{{wrapper}|PD-US-expired}}}}\n{{{{{country_tag}}}}}',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
 		return RightsDecision(
 			eligible=False,
-			reason='unpublished anonymous work requires explicit publication/URAA verification',
+			reason=f'anonymous published work year {latest_year} is newer than US cutoff {us_cutoff}',
+			license_wikitext='',
+			latest_creation_year=latest_year,
+			verified_death_year=None,
+		)
+
+	# Case 2b: Strict >120-year + US cutoff rule when jurisdiction is unspecified.
+	max_anonymous_year = now_year - 121  # 1905 in 2026 (>120 years old)
+	if latest_year > max_anonymous_year:
+		return RightsDecision(
+			eligible=False,
+			reason=f'anonymous/unattributed work year {latest_year} is newer than {max_anonymous_year}',
 			license_wikitext='',
 			latest_creation_year=latest_year,
 			verified_death_year=None,
