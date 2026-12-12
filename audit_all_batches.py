@@ -98,7 +98,11 @@ def main() -> None:
 					if t not in files_for_cat:
 						files_for_cat.append(t)
 					low = ct.lower()
-					if any(k in low for k in WARNING_SUBSTRINGS) and 'files with no machine-readable' not in low:
+					if (
+						any(k in low for k in WARNING_SUBSTRINGS)
+						and 'files with no machine-readable' not in low
+						and 'missing sdc' not in low
+					):
 						pair = (t, ct)
 						if pair not in warnings:
 							warnings.append(pair)
