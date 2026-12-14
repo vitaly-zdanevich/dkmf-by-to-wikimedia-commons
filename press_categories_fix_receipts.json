@@ -1,0 +1,47 @@
+{
+  "Golos Tserkvi (1912—1918)": {
+    "qid": "Q16512641",
+    "category_status": "existing",
+    "file": "File:Golos Tserkvi Orthodox monthly journal No. 6 cover (June 1914) - Klichau Museum.jpg",
+    "file_updated": true,
+    "p18_added": false,
+    "p373_added": false,
+    "sitelink_added": false
+  },
+  "Izvestiya TsK KPSS": {
+    "qid": "Q109287127",
+    "category_status": "created",
+    "file": "File:Izvestiya Central Committee of the AUCP(b) journal No. 7(266) cover (20 March 1929) - Dzyarzhynsk Museum.jpg",
+    "file_updated": true,
+    "p18_added": true,
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Chitalnya Narodnoy Shkoly": {
+    "qid": "Q142571708",
+    "category_status": "created",
+    "file": "File:Chitalnya Narodnoy Shkoly magazine cover Kazhetsya (1899) - National Historical Museum of Belarus.jpg",
+    "file_updated": true,
+    "p18_added": true,
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Ves Mir (1910-1918 magazine)": {
+    "qid": "Q142571732",
+    "category_status": "created",
+    "file": "File:Ves Mir illustrated weekly magazine No. 34 cover (August 1913) - Kruhlaye Museum.jpg",
+    "file_updated": true,
+    "p18_added": true,
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Torfyanoye Delo": {
+    "qid": "Q142571754",
+    "category_status": "created",
+    "file": "File:Torfyanoye Delo Soviet Peat Institute journal No. 9 cover (Moscow, 1928) - Dzyarzhynsk Museum.jpg",
+    "file_updated": true,
+    "p18_added": true,
+    "p373_added": true,
+    "sitelink_added": true
+  }
+}
