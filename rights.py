@@ -75,6 +75,12 @@ POST_CUTOFF_EXEMPT_TAGS = frozenset({
 	'PD-USGov',
 })
 
+# Poland's Act of 4 February 1994 (in force on the US URAA date of 1 January 1996)
+# granted a 50-year term for anonymous/corporate works before the 2003 extension
+# to 70 years; anonymous Polish works published <= 1945 were already PD in Poland
+# on 1 January 1996 (PD-1996) and are >70 years old in the EU (PD-anon-70-EU).
+POLAND_URAA_1996_MAX_ANONYMOUS_PUB_YEAR = 1945
+
 # Source-country Commons tags for genuinely anonymous/pseudonymous works
 # lawfully published before the US 95-year cutoff (<= 1930 in 2026):
 # - BY: Belarus Law 262-Z Art. 20(3) pre-2024 non-retroactive (50 yr pma/pub)
@@ -303,8 +309,25 @@ def evaluate_rights(
 		)
 
 	# Case 2a: Pre-US-cutoff (<= 1930 in 2026) genuinely anonymous published work
-	# in a verified jurisdiction whose anonymous publication term has expired.
+	# in a verified jurisdiction whose anonymous publication term has expired, OR
+	# pre-1946 anonymous/corporate Polish work already PD on 1 Jan 1996 (URAA).
 	if anonymous_published_country:
+		if anonymous_published_country == 'PL_URAA_1996':
+			if latest_year <= POLAND_URAA_1996_MAX_ANONYMOUS_PUB_YEAR and (now_year - latest_year > 70):
+				return RightsDecision(
+					eligible=True,
+					reason=f'anonymous/corporate Polish work dated <= {latest_year} (PD in Poland on 1996-01-01 and >70y EU)',
+					license_wikitext=f'{{{{{wrapper}|PD-1996|country=Poland}}}}\n{{{{PD-anon-70-EU}}}}',
+					latest_creation_year=latest_year,
+					verified_death_year=None,
+				)
+			return RightsDecision(
+				eligible=False,
+				reason=f'anonymous Polish work year {latest_year} is newer than URAA 1996 cutoff {POLAND_URAA_1996_MAX_ANONYMOUS_PUB_YEAR}',
+				license_wikitext='',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
 		country_tag = ANONYMOUS_PUBLISHED_COUNTRY_TAGS.get(anonymous_published_country)
 		if not country_tag:
 			return RightsDecision(

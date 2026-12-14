@@ -620,3 +620,44 @@ def test_wikidata_link_commons_category_helper() -> None:
 			res3 = wikidata_ops.link_commons_category_to_wikidata('Q1475939', 'Ogoniok')
 			assert res3 == {'p373_added': True, 'sitelink_added': False}
 			assert not split_item.added_sitelinks
+
+
+def test_rights_poland_pre_1946_anonymous_uraa_1996() -> None:
+	map_shape = {
+		'Name': 'Карта',
+		'NameBe': 'Карта',
+		'Species': {'Url': 'grafika', 'Name': 'Графика', 'NameBe': 'Графіка', 'TypeName': 'Выяўленчая'},
+	}
+	rec_1933 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': map_shape,
+			'CreatingTimes': [{'StartYear': 1933, 'EndYear': 1933, 'IsSupposably': False, 'PeriodString': '1933 г.'}],
+		}
+	)
+	dec_ok = rights.evaluate_rights(
+		rec_1933,
+		visual_2d_verified=True,
+		anonymous_published_country='PL_URAA_1996',
+		current_year=2026,
+	)
+	assert dec_ok.eligible
+	assert dec_ok.license_wikitext == '{{PD-Art|PD-1996|country=Poland}}\n{{PD-anon-70-EU}}'
+
+	# Works published in Poland after 1945 were NOT in PD on 1 Jan 1996 under Poland's 50-year term.
+	rec_1946 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': map_shape,
+			'CreatingTimes': [{'StartYear': 1946, 'EndYear': 1946, 'IsSupposably': False, 'PeriodString': '1946 г.'}],
+		}
+	)
+	dec_bad = rights.evaluate_rights(
+		rec_1946,
+		visual_2d_verified=True,
+		anonymous_published_country='PL_URAA_1996',
+		current_year=2026,
+	)
+	assert not dec_bad.eligible
