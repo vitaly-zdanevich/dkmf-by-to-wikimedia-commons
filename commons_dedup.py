@@ -1,0 +1,153 @@
+'''Pre-upload Wikimedia Commons higher-resolution perceptual duplicate checker.
+
+Before uploading a candidate 2D artifact to Wikimedia Commons, searches relevant
+Commons categories and `File:` search queries, filters candidates with equal or
+higher pixel dimensions, downloads small thumbnails (128px), and compares 64-bit
+perceptual difference hashes (dHash) to detect visual duplicates at higher
+resolution. When a higher-resolution copy already exists on Commons, callers can
+skip re-uploading a lower-resolution duplicate and still embed the existing
+higher-resolution Commons file into related Wikipedia articles.
+'''
+
+from collections.abc import Iterable
+import io
+from pathlib import Path
+from typing import Any
+import urllib.request
+
+from PIL import Image
+
+
+USER_AGENT = 'dkmf-by-to-wikimedia-commons/1.7 (https://github.com/vitaly-zdanevich/dkmf-by-to-wikimedia-commons)'
+
+
+def compute_dhash(image: Image.Image, hash_size: int = 8) -> int:
+	'''Compute a 64-bit horizontal gradient difference hash (dHash) for an image.'''
+	gray = image.convert('L').resize((hash_size + 1, hash_size), Image.Resampling.LANCZOS)
+	pixels = list(gray.get_flattened_data()) if hasattr(gray, 'get_flattened_data') else list(gray.getdata())
+	bits = 0
+	row_w = hash_size + 1
+	for row in range(hash_size):
+		offset = row * row_w
+		for col in range(hash_size):
+			bits = (bits << 1) | int(pixels[offset + col + 1] > pixels[offset + col])
+	return bits
+
+
+def hamming_distance(h1: int, h2: int) -> int:
+	'''Return the Hamming bit distance between two integer perceptual hashes.'''
+	return (h1 ^ h2).bit_count()
+
+
+def _fetch_bytes(url: str) -> bytes:
+	'''Fetch raw bytes from a remote thumbnail URL.'''
+	req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+	with urllib.request.urlopen(req, timeout=20) as resp:
+		return resp.read()
+
+
+def find_commons_higher_res_matches(
+	commons_site: Any,
+	local_path: str | Path,
+	*,
+	search_queries: Iterable[str] = (),
+	categories: Iterable[str] = (),
+	max_hamming: int = 10,
+	max_candidates: int = 40,
+	thumb_width: int = 128,
+) -> list[dict[str, Any]]:
+	'''Find visually matching Wikimedia Commons files with equal or higher resolution.
+
+	Returns a list of dicts `{title, width, height, hamming, thumburl}` sorted by
+	closest visual match (lowest Hamming distance), then highest resolution.
+	'''
+	with Image.open(local_path) as local_im:
+		local_w, local_h = local_im.size
+		local_hash = compute_dhash(local_im)
+	local_long = max(local_w, local_h)
+
+	cand_titles: list[str] = []
+	seen_titles: set[str] = set()
+
+	def _add_title(title: str) -> None:
+		if title.startswith('File:') and title not in seen_titles and len(cand_titles) < max_candidates:
+			seen_titles.add(title)
+			cand_titles.append(title)
+
+	for query in search_queries:
+		if not query or len(cand_titles) >= max_candidates:
+			break
+		res = commons_site.simple_request(
+			action='query',
+			list='search',
+			srnamespace='6',
+			srsearch=query,
+			srlimit=str(min(20, max_candidates)),
+		).submit()
+		for hit in res.get('query', {}).get('search', []):
+			_add_title(hit.get('title', ''))
+
+	for cat in categories:
+		if not cat or len(cand_titles) >= max_candidates:
+			break
+		cat_title = cat if cat.startswith('Category:') else f'Category:{cat}'
+		res = commons_site.simple_request(
+			action='query',
+			list='categorymembers',
+			cmtitle=cat_title,
+			cmnamespace='6',
+			cmlimit=str(min(30, max_candidates)),
+		).submit()
+		for mem in res.get('query', {}).get('categorymembers', []):
+			_add_title(mem.get('title', ''))
+
+	if not cand_titles:
+		return []
+
+	higher_res: list[dict[str, Any]] = []
+	for i in range(0, len(cand_titles), 25):
+		chunk = cand_titles[i:i + 25]
+		res = commons_site.simple_request(
+			action='query',
+			titles='|'.join(chunk),
+			prop='imageinfo',
+			iiprop='size|url',
+			iiurlwidth=str(thumb_width),
+		).submit()
+		for page in res.get('query', {}).get('pages', {}).values():
+			if 'missing' in page or not page.get('imageinfo'):
+				continue
+			ii = page['imageinfo'][0]
+			cw = int(ii.get('width') or 0)
+			ch = int(ii.get('height') or 0)
+			thumburl = ii.get('thumburl') or ii.get('url') or ''
+			if not thumburl:
+				continue
+			if max(cw, ch) >= local_long:
+				higher_res.append({
+					'title': page['title'],
+					'width': cw,
+					'height': ch,
+					'thumburl': thumburl,
+				})
+
+	matches: list[dict[str, Any]] = []
+	for cand in higher_res:
+		try:
+			raw = _fetch_bytes(cand['thumburl'])
+			with Image.open(io.BytesIO(raw)) as remote_im:
+				remote_hash = compute_dhash(remote_im)
+		except Exception:
+			continue
+		dist = hamming_distance(local_hash, remote_hash)
+		if dist <= max_hamming:
+			matches.append({
+				'title': cand['title'],
+				'width': cand['width'],
+				'height': cand['height'],
+				'hamming': dist,
+				'thumburl': cand['thumburl'],
+			})
+
+	matches.sort(key=lambda m: (m['hamming'], -max(m['width'], m['height'])))
+	return matches

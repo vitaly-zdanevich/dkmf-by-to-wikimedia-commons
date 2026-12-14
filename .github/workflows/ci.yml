@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 --version
           python3 -m venv "${RUNNER_TEMP}/venv"
-          "${RUNNER_TEMP}/venv/bin/python" -m pip install --disable-pip-version-check pytest pytest-cov
+          "${RUNNER_TEMP}/venv/bin/python" -m pip install --disable-pip-version-check pytest pytest-cov pillow
 
       - name: Compile all Python files
         run: '"${RUNNER_TEMP}/venv/bin/python" -m py_compile *.py'
@@ -46,6 +46,7 @@ jobs:
           --cov=dkmf_client
           --cov=rights
           --cov=commons_ops
+          --cov=commons_dedup
           --cov=wikidata_ops
           --cov-report=term-missing
 
@@ -63,7 +64,7 @@ jobs:
           	assert isinstance(data, list) and data, f'Empty receipts: {path}'
           	for row in data:
           		assert row.get('slug'), f'Missing slug in {path}'
-          		assert row.get('status') in ('uploaded', 'duplicate_sha1'), f'Unexpected status in {path}: {row}'
+          		assert row.get('status') in ('uploaded', 'duplicate_sha1', 'commons_higher_res_exists'), f'Unexpected status in {path}: {row}'
           		if row['status'] == 'uploaded':
           			assert row.get('commons_title', '').startswith('File:')
           			assert len(row.get('sha1', '')) == 40

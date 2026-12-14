@@ -699,3 +699,76 @@ def test_rights_verified_pre1931_stamp_exempt_tags() -> None:
 		assert dec.eligible, f'Expected {tag} to be allowed for pre-1931 stamp'
 		assert f'{{{{{tag}}}}}' in dec.license_wikitext
 		assert '{{PD-scan|PD-US-expired}}' in dec.license_wikitext
+
+
+def test_commons_dedup_dhash_and_higher_res_check(tmp_path) -> None:
+	import io
+	from PIL import Image, ImageDraw
+	import commons_dedup
+
+	# Create a synthetic distinctive image at two resolutions: 400x300 (local) and 1200x900 (Commons)
+	def _make_sample(size: tuple[int, int]) -> Image.Image:
+		im = Image.new('RGB', size, (240, 235, 220))
+		dr = ImageDraw.Draw(im)
+		w, h = size
+		dr.rectangle([int(w * 0.1), int(h * 0.15), int(w * 0.45), int(h * 0.85)], fill=(30, 40, 60))
+		dr.ellipse([int(w * 0.55), int(h * 0.2), int(w * 0.9), int(h * 0.75)], fill=(170, 60, 40))
+		dr.line([0, int(h * 0.9), w, int(h * 0.1)], fill=(15, 15, 15), width=max(2, w // 60))
+		return im
+
+	local_img = _make_sample((400, 300))
+	local_path = tmp_path / 'local.jpg'
+	local_img.save(local_path, quality=85)
+
+	thumb_buf = io.BytesIO()
+	_make_sample((128, 96)).save(thumb_buf, format='JPEG', quality=85)
+	thumb_bytes = thumb_buf.getvalue()
+
+	other_buf = io.BytesIO()
+	Image.new('RGB', (128, 96), (20, 200, 20)).save(other_buf, format='JPEG')
+	other_bytes = other_buf.getvalue()
+
+	assert commons_dedup.hamming_distance(
+		commons_dedup.compute_dhash(local_img),
+		commons_dedup.compute_dhash(_make_sample((128, 96))),
+	) <= 4
+
+	class _MockReq:
+		def __init__(self, data):
+			self._data = data
+
+		def submit(self):
+			return self._data
+
+	class _MockSite:
+		def simple_request(self, **kwargs):
+			if kwargs.get('list') == 'search':
+				return _MockReq({'query': {'search': [{'title': 'File:Same_Higher_Res.jpg'}, {'title': 'File:Different_Image.jpg'}, {'title': 'File:Same_Lower_Res.jpg'}]}})
+			if kwargs.get('prop') == 'imageinfo':
+				return _MockReq({
+					'query': {
+						'pages': {
+							'1': {'title': 'File:Same_Higher_Res.jpg', 'imageinfo': [{'width': 1200, 'height': 900, 'thumburl': 'https://mock/same.jpg'}]},
+							'2': {'title': 'File:Different_Image.jpg', 'imageinfo': [{'width': 1600, 'height': 1200, 'thumburl': 'https://mock/diff.jpg'}]},
+							'3': {'title': 'File:Same_Lower_Res.jpg', 'imageinfo': [{'width': 200, 'height': 150, 'thumburl': 'https://mock/same.jpg'}]},
+						}
+					}
+				})
+			return _MockReq({'query': {}})
+
+	def _fake_fetch(url: str) -> bytes:
+		return thumb_bytes if 'same.jpg' in url else other_bytes
+
+	with mock.patch.object(commons_dedup, '_fetch_bytes', side_effect=_fake_fetch):
+		matches = commons_dedup.find_commons_higher_res_matches(
+			_MockSite(),
+			local_path,
+			search_queries=('test painting',),
+			max_hamming=10,
+		)
+
+	assert len(matches) == 1
+	assert matches[0]['title'] == 'File:Same_Higher_Res.jpg'
+	assert matches[0]['width'] == 1200
+	assert matches[0]['height'] == 900
+	assert matches[0]['hamming'] <= 4
