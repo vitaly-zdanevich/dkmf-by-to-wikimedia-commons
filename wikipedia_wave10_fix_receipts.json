@@ -1,0 +1,438 @@
+[
+  {
+    "op": "fix_mini",
+    "lang": "be",
+    "title": "Брэсцкая крэпасць",
+    "fixed": [
+      "Brest Fortress Garrison Church interwar postcard Brzesc nad Bugiem (1930-1939) - Brest Fortress Memorial.jpg (607px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be",
+    "title": "Заір Ісакавіч Азгур",
+    "fixed": [
+      "Red Army official WWII leave certificate for sculptor Zair Azgur (1941-1945) - Zair Azgur Museum.jpg (640px)"
+    ],
+    "removed_lowres": [
+      "Peoples Artist of the BSSR official certificate cover of Zair Azgur - Zair Azgur Museum.jpg (438px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be",
+    "title": "Леў Сапега",
+    "fixed": [
+      "Portrait of Grand Chancellor Lew Sapieha aged 60 (1616) - National Historical Museum of Belarus.jpg (790px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be",
+    "title": "Міхась Калачынскі",
+    "fixed": [
+      "2nd Congress of Soviet Writers of the BSSR delegate mandate for Mikhas Kalachynski (Minsk, June 1949) - Krupki Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be",
+    "title": "Слуцк",
+    "fixed": [],
+    "removed_lowres": [
+      "Slutsk Orthodox Theological School pre-1917 postcard - Slutsk Museum.jpg (300px)",
+      "Slutsk Roman Catholic Church pre-1917 postcard - Slutsk Museum.jpg (300px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Алесь Бачыла",
+    "fixed": [],
+    "removed_lowres": [
+      "BSSR People Commissariat of Education elementary teacher certificate for poet Ales Bachyla (15 November 1938) - Pukhavichy Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Баранавічы",
+    "fixed": [],
+    "removed_lowres": [
+      "Baranavichy Mariinskaya Street colorized pre-1910 postcard (M. Litvak pub.) - Baranavichy Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Барысаў",
+    "fixed": [
+      "Barysau Cathedral Square market carts pre-1917 postcard - Barysau Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Берасьцейская крэпасьць",
+    "fixed": [
+      "Brest Fortress Garrison Church interwar postcard Brzesc nad Bugiem (1930-1939) - Brest Fortress Memorial.jpg (607px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Ворша",
+    "fixed": [
+      "Orsha Moscow-Brest Railway Station pre-1917 postcard - Orsha Museum.jpg (642px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Віцебск",
+    "fixed": [
+      "Vitebsk Zamkovaya Street tramway colorized high-res postcard (1918) - Hrodna Museum of History of Religion.jpg (960px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Глыбокае",
+    "fixed": [
+      "Hlybokaye Trading Row and House of Podnos 2K historical postcard (1918) - Hlybokaye Museum.jpg (2020px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Горадня",
+    "fixed": [
+      "J. L. Szereszewski Tobacco Factory in Hrodna Papierosy Mocne Arystokratyczne label (1910) - Hrodna Museum.jpg (700px)"
+    ],
+    "removed_lowres": [
+      "Hrodna Neman riverfront steamboat Nadbrzezna pre-1914 postcard (A. Fialko pub.) - Baranavichy Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Друя",
+    "fixed": [
+      "Druya ruins of former Dominican Church pre-1910 postcard (1909) - Hrodna Museum of History of Religion.jpg (720px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Заір Азгур",
+    "fixed": [],
+    "removed_lowres": [
+      "Peoples Artist of the BSSR official certificate cover of Zair Azgur - Zair Azgur Museum.jpg (438px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Леў Сапега",
+    "fixed": [
+      "Portrait of Grand Chancellor Lew Sapieha aged 60 (1616) - National Historical Museum of Belarus.jpg (790px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Ліда",
+    "fixed": [
+      "Lida three-view interwar Polish postcard Suwalska Street and Gediminas Castle (1930-1939) - Lida Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Магілёў",
+    "fixed": [],
+    "removed_lowres": [
+      "Mogilev St. Joseph Cathedral pre-1910 postcard - Mogilev History Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Міхась Калачынскі",
+    "fixed": [
+      "2nd Congress of Soviet Writers of the BSSR delegate mandate for Mikhas Kalachynski (Minsk, June 1949) - Krupki Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Нясьвіж",
+    "fixed": [],
+    "removed_lowres": [
+      "Nesvizh Great Synagogue pre-1917 historical postcard (Aizenshtadt pub.) - Nesvizh Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Полацак",
+    "fixed": [
+      "Polotsk wide riverfront panorama postcard Polozk (1917) - Polotsk Museum-Reserve.jpg (1014px)",
+      "Polotsk Teachers Seminary historical postcard (1915) - Polotsk Museum-Reserve.jpg (834px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Пятрусь Броўка",
+    "fixed": [],
+    "removed_lowres": [
+      "Honored Worker of Science of the BSSR official certificate for Piatrus Brouka (1978) - Piatrus Brouka Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Слуцак",
+    "fixed": [],
+    "removed_lowres": [
+      "Slutsk Orthodox Theological School pre-1917 postcard - Slutsk Museum.jpg (300px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Уладзімер Караткевіч",
+    "fixed": [
+      "Uladzimir Karatkevich Kyiv State University graduation diploma (30 June 1954) - Orsha Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "be-tarask",
+    "title": "Якуб Колас",
+    "fixed": [],
+    "removed_lowres": [
+      "Yakub Kolas Stalin Prize Laureate Diploma cover (8 April 1949) - Yakub Kolas Museum.jpg (350px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Азгур, Заир Исаакович",
+    "fixed": [],
+    "removed_lowres": [
+      "Peoples Artist of the BSSR official certificate cover of Zair Azgur - Zair Azgur Museum.jpg (438px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Бачило, Алесь",
+    "fixed": [],
+    "removed_lowres": [
+      "BSSR People Commissariat of Education elementary teacher certificate for poet Ales Bachyla (15 November 1938) - Pukhavichy Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Брестская крепость",
+    "fixed": [
+      "Brest Fortress Garrison Church interwar postcard Brzesc nad Bugiem (1930-1939) - Brest Fortress Memorial.jpg (607px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Бровка, Пётр Устинович",
+    "fixed": [],
+    "removed_lowres": [
+      "Honored Worker of Science of the BSSR official certificate for Piatrus Brouka (1978) - Piatrus Brouka Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Глубокое (город)",
+    "fixed": [
+      "Hlybokaye Trading Row and House of Podnos 2K historical postcard (1918) - Hlybokaye Museum.jpg (2020px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Друя",
+    "fixed": [
+      "Druya ruins of former Dominican Church pre-1910 postcard (1909) - Hrodna Museum of History of Religion.jpg (720px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Короткевич, Владимир Семёнович",
+    "fixed": [
+      "Uladzimir Karatkevich Kyiv State University graduation diploma (30 June 1954) - Orsha Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Лида",
+    "fixed": [
+      "Lida three-view interwar Polish postcard Suwalska Street and Gediminas Castle (1930-1939) - Lida Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Мацепуро, Михаил Ефремович",
+    "fixed": [
+      "Lenin Prize Laureate Diploma of BSSR Academician Mikhail Matsepura (22 April 1962) - Mazyr Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Могилёв",
+    "fixed": [],
+    "removed_lowres": [
+      "Mogilev St. Joseph Cathedral pre-1910 postcard - Mogilev History Museum.jpg (448px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Орша",
+    "fixed": [
+      "Orsha Moscow-Brest Railway Station pre-1917 postcard - Orsha Museum.jpg (642px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Полоцк",
+    "fixed": [
+      "Polotsk wide riverfront panorama postcard Polozk (1917) - Polotsk Museum-Reserve.jpg (1014px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Сапега, Лев Иванович",
+    "fixed": [
+      "Portrait of Grand Chancellor Lew Sapieha aged 60 (1616) - National Historical Museum of Belarus.jpg (790px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "ru",
+    "title": "Слуцк",
+    "fixed": [],
+    "removed_lowres": [
+      "Slutsk Orthodox Theological School pre-1917 postcard - Slutsk Museum.jpg (300px)"
+    ]
+  },
+  {
+    "op": "fix_mini",
+    "lang": "uk",
+    "title": "Глибоке (місто)",
+    "fixed": [
+      "Hlybokaye Trading Row and House of Podnos 2K historical postcard (1918) - Hlybokaye Museum.jpg (2020px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "uk",
+    "title": "Короткевич Володимир Семенович",
+    "fixed": [
+      "Uladzimir Karatkevich Kyiv State University graduation diploma (30 June 1954) - Orsha Museum.jpg (640px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "fix_mini",
+    "lang": "uk",
+    "title": "Полоцьк",
+    "fixed": [
+      "Polotsk wide riverfront panorama postcard Polozk (1917) - Polotsk Museum-Reserve.jpg (1014px)"
+    ],
+    "removed_lowres": []
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Глыбокае",
+    "added": [
+      "Hlybokaye Trading Row and House of Podnos 2K historical postcard (1918) - Hlybokaye Museum.jpg"
+    ]
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Полацк",
+    "added": [
+      "Polotsk wide riverfront panorama postcard Polozk (1917) - Polotsk Museum-Reserve.jpg",
+      "Polotsk Teachers Seminary historical postcard (1915) - Polotsk Museum-Reserve.jpg"
+    ]
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Віцебск",
+    "added": [
+      "Vitebsk Zamkovaya Street tramway colorized high-res postcard (1918) - Hrodna Museum of History of Religion.jpg",
+      "Vitebsk Vitsba Bridge and cathedrals high-res postcard (1909) - Hrodna Museum of History of Religion.jpg"
+    ]
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Гродна",
+    "added": [
+      "J. L. Szereszewski Tobacco Factory in Hrodna Rozkosz cigarette label (1910) - Hrodna Museum.jpg"
+    ]
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Друя",
+    "added": [
+      "Druya ruins of former Dominican Church pre-1910 postcard (1909) - Hrodna Museum of History of Religion.jpg",
+      "Druya former Dominican Church baroque facade postcard (1909) - Hrodna Museum of History of Religion.jpg"
+    ]
+  },
+  {
+    "op": "reembed",
+    "lang": "be",
+    "title": "Орша",
+    "added": [
+      "Orsha Moscow-Brest Railway Station pre-1917 postcard - Orsha Museum.jpg",
+      "Orsha Petersburgskaya Street and Fire Tower pre-1910 postcard - Orsha Museum.jpg"
+    ]
+  }
+]

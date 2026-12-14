@@ -707,7 +707,7 @@ EDITS: list[dict[str, Any]] = [
 
 
 def _format_thumb(lang: str, fname: str, caption: str) -> str:
-	'''Format a localized thumbnail image markup line for the given Wikipedia language.'''
+	'''Format a universal thumbnail image markup line for the given Wikipedia language.'''
 	prefix = {
 		'be': 'Файл',
 		'be-tarask': 'Файл',
@@ -718,12 +718,7 @@ def _format_thumb(lang: str, fname: str, caption: str) -> str:
 		'lt': 'Vaizdas',
 		'en': 'File',
 	}.get(lang, 'File')
-	thumb = 'mini' if lang in ('de', 'uk', 'ru', 'be', 'be-tarask') else 'thumb'
-	if lang == 'pl':
-		thumb = 'mały'
-	elif lang == 'lt':
-		thumb = 'thumb'
-	return f'[[{prefix}:{fname}|{thumb}|{caption}]]'
+	return f'[[{prefix}:{fname}|thumb|{caption}]]'
 
 
 def main() -> None:
