@@ -511,3 +511,53 @@ def test_rights_post_1930_official_currency_and_edicts() -> None:
 		current_year=2026,
 	)
 	assert not dec_de.eligible
+
+
+def test_wikidata_link_commons_category_helper() -> None:
+	class _FakeClaim:
+		def __init__(self, repo, prop_id: str) -> None:
+			self.repo = repo
+			self.prop_id = prop_id
+			self.target = None
+
+		def setTarget(self, value) -> None:
+			self.target = value
+
+		def getTarget(self):
+			return self.target
+
+	class _FakeItem:
+		def __init__(self, claims=None, sitelinks=None) -> None:
+			self.claims = claims or {}
+			self.sitelinks = sitelinks or {}
+			self.added_claims: list[_FakeClaim] = []
+			self.added_sitelinks: list[dict[str, str]] = []
+
+		def get(self) -> None:
+			return None
+
+		def addClaim(self, claim: _FakeClaim, summary: str = '') -> None:
+			self.added_claims.append(claim)
+			self.claims.setdefault(claim.prop_id, []).append(claim)
+
+		def setSitelink(self, sitelink: dict[str, str], summary: str = '') -> None:
+			self.added_sitelinks.append(sitelink)
+			self.sitelinks[sitelink['site']] = sitelink['title']
+
+	import sys
+	import types
+
+	item = _FakeItem()
+	fake_repo = object()
+	fake_pwb = types.SimpleNamespace(ItemPage=lambda repo, qid: item, Claim=_FakeClaim)
+	with mock.patch.dict(sys.modules, {'pywikibot': fake_pwb}):
+		with mock.patch.object(wikidata_ops, 'get_wikidata_repo', return_value=fake_repo):
+			res1 = wikidata_ops.link_commons_category_to_wikidata('Q6520505', 'Category:Narodnaja sprava')
+			assert res1 == {'p373_added': True, 'sitelink_added': True}
+			assert item.added_claims[0].prop_id == 'P373'
+			assert item.added_claims[0].target == 'Narodnaja sprava'
+			assert item.added_sitelinks[0] == {'site': 'commonswiki', 'title': 'Category:Narodnaja sprava'}
+
+			# Second call must be a complete no-op (idempotent).
+			res2 = wikidata_ops.link_commons_category_to_wikidata('Q6520505', 'Narodnaja sprava')
+			assert res2 == {'p373_added': False, 'sitelink_added': False}

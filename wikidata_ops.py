@@ -11,12 +11,17 @@ from typing import Any
 from commons_ops import DEFAULT_PYWIKIBOT_DIR
 
 
-def get_wikidata_repo(pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR, username: str = 'Vitaly Zdanevich') -> Any:
+def get_wikidata_repo(
+	pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR,
+	username: str = 'Vitaly Zdanevich',
+	maxlag: int = 25,
+) -> Any:
 	'''Return a logged-in Pywikibot Wikidata DataSite.'''
 	os.environ['PYWIKIBOT_DIR'] = pywikibot_dir
 	import pywikibot
 
 	pywikibot.config.usernames['wikidata']['wikidata'] = username
+	pywikibot.config.maxlag = maxlag
 	site = pywikibot.Site('wikidata', 'wikidata')
 	site.login()
 	return site.data_repository()
@@ -70,6 +75,40 @@ def add_image_to_wikidata_item(
 		ref_url.setTarget(source_url)
 		claim.addSources([ref_url], summary=summary)
 	return True
+
+
+def link_commons_category_to_wikidata(
+	qid: str,
+	category_name: str,
+	*,
+	summary: str = 'Link Wikimedia Commons category (P373 and commonswiki sitelink)',
+	pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR,
+) -> dict[str, bool]:
+	'''Idempotently add P373 (Commons category) and commonswiki sitelink to a Wikidata item.'''
+	import pywikibot
+
+	clean_name = category_name.strip()
+	if clean_name.startswith('Category:'):
+		clean_name = clean_name[len('Category:'):]
+	full_title = f'Category:{clean_name}'
+
+	repo = get_wikidata_repo(pywikibot_dir=pywikibot_dir)
+	item = pywikibot.ItemPage(repo, qid)
+	item.get()
+
+	p373_added = False
+	if not claim_target_exists(item, 'P373', clean_name):
+		claim = pywikibot.Claim(repo, 'P373')
+		claim.setTarget(clean_name)
+		item.addClaim(claim, summary=summary)
+		p373_added = True
+
+	sitelink_added = False
+	if 'commonswiki' not in item.sitelinks:
+		item.setSitelink({'site': 'commonswiki', 'title': full_title}, summary=summary)
+		sitelink_added = True
+
+	return {'p373_added': p373_added, 'sitelink_added': sitelink_added}
 
 
 def create_wikidata_item(
