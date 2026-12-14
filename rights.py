@@ -72,6 +72,8 @@ ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
 	'PD-Japan',
 	'PD-RusEmpire',
 	'PD-anon-70',
+	'PD-Guatemala',
+	'PD-Liberia',
 })
 
 # Official currency and government edict tags accepted on Wikimedia Commons

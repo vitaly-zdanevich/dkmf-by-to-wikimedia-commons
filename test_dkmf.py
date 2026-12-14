@@ -677,7 +677,18 @@ def test_rights_verified_pre1931_stamp_exempt_tags() -> None:
 			'CreatingTimes': [{'StartYear': 1920, 'EndYear': 1920, 'IsSupposably': False, 'PeriodString': '1920 г.'}],
 		}
 	)
-	for tag in ('PD-Brazil-Gov', 'PD-RO-exempt', 'PD-UKGov', 'PD-Australia', 'PD-LT-exempt', 'PD-Japan', 'PD-RusEmpire', 'PD-anon-70'):
+	for tag in (
+		'PD-Brazil-Gov',
+		'PD-RO-exempt',
+		'PD-UKGov',
+		'PD-Australia',
+		'PD-LT-exempt',
+		'PD-Japan',
+		'PD-RusEmpire',
+		'PD-anon-70',
+		'PD-Guatemala',
+		'PD-Liberia',
+	):
 		dec = rights.evaluate_rights(
 			rec_1920,
 			visual_2d_verified=True,
