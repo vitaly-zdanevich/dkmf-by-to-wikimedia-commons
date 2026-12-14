@@ -512,6 +512,35 @@ def test_rights_post_1930_official_currency_and_edicts() -> None:
 	)
 	assert not dec_de.eligible
 
+	dec_pl_post = rights.evaluate_rights(
+		rec_1992_by,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-Polishsymbol',
+		allow_post_cutoff_exempt=True,
+		current_year=2026,
+	)
+	assert not dec_pl_post.eligible
+
+	# Pre-1931 official Polish notarial/civil-registry document uses canonical PD-Polishsymbol.
+	rec_1929_pl = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': {'Name': 'Документ', 'NameBe': 'Дакумент', 'Species': {'Url': 'dokumenti', 'Name': 'Документы', 'NameBe': 'Дакументы', 'TypeName': 'Пісьмовая'}},
+			'CreatingTimes': [{'StartYear': 1929, 'EndYear': 1929, 'IsSupposably': False, 'PeriodString': '1929 г.'}],
+		}
+	)
+	dec_pl_pre = rights.evaluate_rights(
+		rec_1929_pl,
+		visual_2d_verified=True,
+		is_belarus_official_exempt=True,
+		official_exempt_tag='PD-Polishsymbol',
+		current_year=2026,
+	)
+	assert dec_pl_pre.eligible
+	assert dec_pl_pre.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Polishsymbol}}'
+
 
 def test_wikidata_link_commons_category_helper() -> None:
 	class _FakeClaim:

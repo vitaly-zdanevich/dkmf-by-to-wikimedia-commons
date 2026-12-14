@@ -53,6 +53,7 @@ ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
 	'PD-BY-exempt',
 	'PD-RU-exempt',
 	'PD-Poland-exempt',
+	'PD-Polishsymbol',
 	'PD-UA-exempt',
 	'PD-UAGov-Money',
 	'PD-GermanGov',
