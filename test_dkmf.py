@@ -661,3 +661,30 @@ def test_rights_poland_pre_1946_anonymous_uraa_1996() -> None:
 		current_year=2026,
 	)
 	assert not dec_bad.eligible
+
+
+def test_rights_verified_pre1931_stamp_exempt_tags() -> None:
+	stamp_shape = {
+		'Name': 'Марки почтовые',
+		'NameBe': 'Маркі паштовыя',
+		'Species': {'Url': 'grafika-prikladnaja', 'Name': 'Графика прикладная', 'NameBe': 'Графіка прыкладная', 'TypeName': 'Выяўленчая'},
+	}
+	rec_1920 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': [],
+			'Shape': stamp_shape,
+			'CreatingTimes': [{'StartYear': 1920, 'EndYear': 1920, 'IsSupposably': False, 'PeriodString': '1920 г.'}],
+		}
+	)
+	for tag in ('PD-Brazil-Gov', 'PD-RO-exempt', 'PD-UKGov', 'PD-Australia', 'PD-LT-exempt', 'PD-Japan', 'PD-RusEmpire', 'PD-anon-70'):
+		dec = rights.evaluate_rights(
+			rec_1920,
+			visual_2d_verified=True,
+			is_belarus_official_exempt=True,
+			official_exempt_tag=tag,
+			current_year=2026,
+		)
+		assert dec.eligible, f'Expected {tag} to be allowed for pre-1931 stamp'
+		assert f'{{{{{tag}}}}}' in dec.license_wikitext
+		assert '{{PD-scan|PD-US-expired}}' in dec.license_wikitext

@@ -64,6 +64,14 @@ ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
 	'PD-Colombia',
 	'PD-PhilippinesGov',
 	'PD-New Zealand',
+	'PD-Brazil-Gov',
+	'PD-RO-exempt',
+	'PD-UKGov',
+	'PD-Australia',
+	'PD-LT-exempt',
+	'PD-Japan',
+	'PD-RusEmpire',
+	'PD-anon-70',
 })
 
 # Official currency and government edict tags accepted on Wikimedia Commons
