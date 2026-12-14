@@ -55,9 +55,12 @@ def find_commons_higher_res_matches(
 	max_hamming: int = 10,
 	max_candidates: int = 40,
 	thumb_width: int = 128,
+	cache: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
 	'''Find visually matching Wikimedia Commons files with equal or higher resolution.
 
+	Optionally accepts a mutable `cache` dict reused across calls to cache
+	category member lists, `imageinfo` metadata, and computed remote dHashes.
 	Returns a list of dicts `{title, width, height, hamming, thumburl}` sorted by
 	closest visual match (lowest Hamming distance), then highest resolution.
 	'''
@@ -65,6 +68,10 @@ def find_commons_higher_res_matches(
 		local_w, local_h = local_im.size
 		local_hash = compute_dhash(local_im)
 	local_long = max(local_w, local_h)
+
+	cat_cache: dict[str, list[str]] = cache.setdefault('categories', {}) if cache is not None else {}
+	info_cache: dict[str, dict[str, Any] | None] = cache.setdefault('imageinfo', {}) if cache is not None else {}
+	hash_cache: dict[str, int | None] = cache.setdefault('dhashes', {}) if cache is not None else {}
 
 	cand_titles: list[str] = []
 	seen_titles: set[str] = set()
@@ -91,22 +98,27 @@ def find_commons_higher_res_matches(
 		if not cat or len(cand_titles) >= max_candidates:
 			break
 		cat_title = cat if cat.startswith('Category:') else f'Category:{cat}'
-		res = commons_site.simple_request(
-			action='query',
-			list='categorymembers',
-			cmtitle=cat_title,
-			cmnamespace='6',
-			cmlimit=str(min(30, max_candidates)),
-		).submit()
-		for mem in res.get('query', {}).get('categorymembers', []):
-			_add_title(mem.get('title', ''))
+		if cat_title in cat_cache:
+			members = cat_cache[cat_title]
+		else:
+			res = commons_site.simple_request(
+				action='query',
+				list='categorymembers',
+				cmtitle=cat_title,
+				cmnamespace='6',
+				cmlimit=str(min(30, max_candidates)),
+			).submit()
+			members = [mem.get('title', '') for mem in res.get('query', {}).get('categorymembers', [])]
+			cat_cache[cat_title] = members
+		for title in members:
+			_add_title(title)
 
 	if not cand_titles:
 		return []
 
-	higher_res: list[dict[str, Any]] = []
-	for i in range(0, len(cand_titles), 25):
-		chunk = cand_titles[i:i + 25]
+	uncached_titles = [t for t in cand_titles if t not in info_cache]
+	for i in range(0, len(uncached_titles), 25):
+		chunk = uncached_titles[i:i + 25]
 		res = commons_site.simple_request(
 			action='query',
 			titles='|'.join(chunk),
@@ -114,35 +126,55 @@ def find_commons_higher_res_matches(
 			iiprop='size|url',
 			iiurlwidth=str(thumb_width),
 		).submit()
+		returned: set[str] = set()
 		for page in res.get('query', {}).get('pages', {}).values():
+			title = page.get('title', '')
+			returned.add(title)
 			if 'missing' in page or not page.get('imageinfo'):
+				info_cache[title] = None
 				continue
 			ii = page['imageinfo'][0]
 			cw = int(ii.get('width') or 0)
 			ch = int(ii.get('height') or 0)
 			thumburl = ii.get('thumburl') or ii.get('url') or ''
 			if not thumburl:
+				info_cache[title] = None
 				continue
-			if max(cw, ch) >= local_long:
-				higher_res.append({
-					'title': page['title'],
-					'width': cw,
-					'height': ch,
-					'thumburl': thumburl,
-				})
+			info_cache[title] = {
+				'title': title,
+				'width': cw,
+				'height': ch,
+				'thumburl': thumburl,
+			}
+		for title in chunk:
+			if title not in returned:
+				info_cache[title] = None
+
+	higher_res: list[dict[str, Any]] = []
+	for title in cand_titles:
+		info = info_cache.get(title)
+		if info and max(info['width'], info['height']) >= local_long:
+			higher_res.append(info)
 
 	matches: list[dict[str, Any]] = []
 	for cand in higher_res:
-		try:
-			raw = _fetch_bytes(cand['thumburl'])
-			with Image.open(io.BytesIO(raw)) as remote_im:
-				remote_hash = compute_dhash(remote_im)
-		except Exception:
+		title = cand['title']
+		if title in hash_cache:
+			remote_hash = hash_cache[title]
+		else:
+			try:
+				raw = _fetch_bytes(cand['thumburl'])
+				with Image.open(io.BytesIO(raw)) as remote_im:
+					remote_hash = compute_dhash(remote_im)
+			except Exception:
+				remote_hash = None
+			hash_cache[title] = remote_hash
+		if remote_hash is None:
 			continue
 		dist = hamming_distance(local_hash, remote_hash)
 		if dist <= max_hamming:
 			matches.append({
-				'title': cand['title'],
+				'title': title,
 				'width': cand['width'],
 				'height': cand['height'],
 				'hamming': dist,

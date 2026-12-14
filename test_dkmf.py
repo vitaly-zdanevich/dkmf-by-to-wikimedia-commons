@@ -813,3 +813,64 @@ def test_rights_polish_photo_no_notice() -> None:
 	)
 	assert not dec_late.eligible
 	assert '1993' in dec_late.reason
+
+
+def test_commons_dedup_cache_reuses_category_and_dhashes(tmp_path) -> None:
+	import io
+	from PIL import Image, ImageDraw
+	import commons_dedup
+
+	im = Image.new('RGB', (400, 300), (230, 220, 200))
+	dr = ImageDraw.Draw(im)
+	dr.rectangle([40, 40, 200, 250], fill=(20, 60, 120))
+	dr.line([0, 290, 399, 10], fill=(10, 10, 10), width=6)
+	local_path = tmp_path / 'sample.jpg'
+	im.save(local_path, quality=85)
+
+	thumb_buf = io.BytesIO()
+	im.resize((128, 96)).save(thumb_buf, format='JPEG', quality=85)
+	thumb_bytes = thumb_buf.getvalue()
+
+	api_calls: list[str] = []
+
+	class _MockReq:
+		def __init__(self, data):
+			self._data = data
+
+		def submit(self):
+			return self._data
+
+	class _MockSite:
+		def simple_request(self, **kwargs):
+			key = kwargs.get('list') or kwargs.get('prop') or ''
+			api_calls.append(key)
+			if kwargs.get('list') == 'categorymembers':
+				return _MockReq({'query': {'categorymembers': [{'title': 'File:Cached_Item.jpg'}]}})
+			if kwargs.get('prop') == 'imageinfo':
+				return _MockReq({
+					'query': {
+						'pages': {
+							'1': {'title': 'File:Cached_Item.jpg', 'imageinfo': [{'width': 1200, 'height': 900, 'thumburl': 'https://mock/cached.jpg'}]},
+						}
+					}
+				})
+			return _MockReq({'query': {}})
+
+	cache: dict[str, object] = {}
+	with mock.patch.object(commons_dedup, '_fetch_bytes', return_value=thumb_bytes) as fetch_mock:
+		m1 = commons_dedup.find_commons_higher_res_matches(
+			_MockSite(),
+			local_path,
+			categories=('Braslaŭ',),
+			cache=cache,
+		)
+		m2 = commons_dedup.find_commons_higher_res_matches(
+			_MockSite(),
+			local_path,
+			categories=('Braslaŭ',),
+			cache=cache,
+		)
+
+	assert len(m1) == 1 and len(m2) == 1
+	assert fetch_mock.call_count == 1
+	assert api_calls == ['categorymembers', 'imageinfo']
