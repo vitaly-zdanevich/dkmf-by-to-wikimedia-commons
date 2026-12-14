@@ -50,7 +50,7 @@ CATEGORIES: list[dict[str, Any]] = [
 	},
 	{
 		'cat': 'Novoye Slovo (1909-1914)',
-		'qid': '',
+		'qid': 'Q142566091',
 		'create_wd': {
 			'labels': {
 				'en': 'Novoye Slovo (1909-1914)',

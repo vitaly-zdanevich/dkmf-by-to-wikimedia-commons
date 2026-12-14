@@ -1,0 +1,32 @@
+{
+  "Zaranka (magazine)": {
+    "qid": "Q18667431",
+    "category_status": "created",
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Praleski (magazine)": {
+    "qid": "Q18690089",
+    "category_status": "created",
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Kraj (Saint Petersburg)": {
+    "qid": "Q4042338",
+    "category_status": "created",
+    "p373_added": true,
+    "sitelink_added": true
+  },
+  "Russkaya Mysl": {
+    "qid": "Q15628820",
+    "category_status": "existing",
+    "p373_added": false,
+    "sitelink_added": false
+  },
+  "Novoye Slovo (1909-1914)": {
+    "qid": "Q142566091",
+    "category_status": "created",
+    "p373_added": true,
+    "sitelink_added": true
+  }
+}
