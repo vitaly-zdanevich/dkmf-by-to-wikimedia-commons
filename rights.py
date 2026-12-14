@@ -58,6 +58,12 @@ ALLOWED_OFFICIAL_EXEMPT_TAGS = frozenset({
 	'PD-UAGov-Money',
 	'PD-GermanGov',
 	'PD-USGov',
+	'PD-FinlandGov',
+	'PD-AR-Anonymous',
+	'PD-China',
+	'PD-Colombia',
+	'PD-PhilippinesGov',
+	'PD-New Zealand',
 })
 
 # Official currency and government edict tags accepted on Wikimedia Commons

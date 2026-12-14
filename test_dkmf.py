@@ -541,6 +541,27 @@ def test_rights_post_1930_official_currency_and_edicts() -> None:
 	assert dec_pl_pre.eligible
 	assert dec_pl_pre.license_wikitext == '{{PD-scan|PD-US-expired}}\n{{PD-Polishsymbol}}'
 
+	# Pre-1931 public-domain foreign postage stamps accept country-specific PD tags only before US cutoff.
+	for tag in ('PD-FinlandGov', 'PD-AR-Anonymous', 'PD-China', 'PD-Colombia', 'PD-PhilippinesGov', 'PD-New Zealand'):
+		dec_ok = rights.evaluate_rights(
+			rec_1929_pl,
+			visual_2d_verified=True,
+			is_belarus_official_exempt=True,
+			official_exempt_tag=tag,
+			current_year=2026,
+		)
+		assert dec_ok.eligible
+		assert dec_ok.license_wikitext == f'{{{{PD-scan|PD-US-expired}}}}\n{{{{{tag}}}}}'
+		dec_post = rights.evaluate_rights(
+			rec_1992_by,
+			visual_2d_verified=True,
+			is_belarus_official_exempt=True,
+			official_exempt_tag=tag,
+			allow_post_cutoff_exempt=True,
+			current_year=2026,
+		)
+		assert not dec_post.eligible
+
 
 def test_wikidata_link_commons_category_helper() -> None:
 	class _FakeClaim:
