@@ -832,7 +832,7 @@ def main() -> None:
 		dups = check_commons_sha1(sha1_hex)
 		if dups:
 			print(f'[{idx}/{total}] SKIP dup SHA-1 {key}: {dups}', flush=True)
-			receipts.append({'slug': rec.url_slug, 'fname': key, 'status': 'duplicate_sha1', 'existing': dups, 'sha1': sha1_hex})
+			receipts.append({'slug': rec.slug, 'fname': key, 'status': 'duplicate_sha1', 'existing': dups, 'sha1': sha1_hex})
 			receipts_path.write_text(json.dumps(receipts, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 			continue
 
@@ -847,7 +847,7 @@ def main() -> None:
 			raise RuntimeError(f'Post-upload verification mismatch for {key}: {result}')
 
 		receipts.append({
-			'slug': rec.url_slug,
+			'slug': rec.slug,
 			'fname': key,
 			'status': 'uploaded',
 			'commons_title': result['title'],
