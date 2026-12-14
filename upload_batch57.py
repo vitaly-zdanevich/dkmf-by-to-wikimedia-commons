@@ -62,7 +62,7 @@ ITEMS: list[dict[str, Any]] = [
 		'idx': 24,
 		'filename': 'Firma Woszczyna Radziwillow beekeeping equipment price list (1939) - Nesvizh Museum.jpg',
 		'description_en': '1939 Polish-language commercial price list for beeswax foundation and beekeeping supplies from Firma "Woszczyna" in Radziwiłłów near Brody (Nesvizh Museum of History and Local Lore).',
-		'categories': ('Price lists', 'Documents of Poland', 'Niasviž'),
+		'categories': ('Pricelists', 'Documents of Poland', 'Niasviž'),
 		'rights_kwargs': {'anonymous_published_country': 'PL_URAA_1996'},
 	},
 
