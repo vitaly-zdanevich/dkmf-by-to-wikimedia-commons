@@ -874,3 +874,69 @@ def test_commons_dedup_cache_reuses_category_and_dhashes(tmp_path) -> None:
 	assert len(m1) == 1 and len(m2) == 1
 	assert fetch_mock.call_count == 1
 	assert api_calls == ['categorymembers', 'imageinfo']
+
+
+def test_commons_dedup_skips_non_raster_files_and_handles_urlparamnormal(tmp_path) -> None:
+	import io
+	from PIL import Image, ImageDraw
+	import commons_dedup
+
+	im = Image.new('RGB', (400, 300), (240, 230, 210))
+	dr = ImageDraw.Draw(im)
+	dr.rectangle([30, 30, 220, 260], fill=(30, 80, 140))
+	local_path = tmp_path / 'book.jpg'
+	im.save(local_path, quality=85)
+
+	thumb_buf = io.BytesIO()
+	im.resize((128, 96)).save(thumb_buf, format='JPEG', quality=85)
+	thumb_bytes = thumb_buf.getvalue()
+
+	queried_titles: list[str] = []
+
+	class _MockReq:
+		def __init__(self, data=None, err=None):
+			self._data = data
+			self._err = err
+
+		def submit(self):
+			if self._err is not None:
+				raise self._err
+			return self._data
+
+	class _MockSite:
+		def simple_request(self, **kwargs):
+			if kwargs.get('list') == 'categorymembers':
+				return _MockReq({
+					'query': {
+						'categorymembers': [
+							{'title': 'File:Broken_Book.pdf'},
+							{'title': 'File:Scan.djvu'},
+							{'title': 'File:Bad_Thumb.tif'},
+							{'title': 'File:Good_Match.jpg'},
+						]
+					}
+				})
+			if kwargs.get('prop') == 'imageinfo':
+				titles = kwargs['titles']
+				queried_titles.append(titles)
+				if 'File:Bad_Thumb.tif' in titles:
+					return _MockReq(err=RuntimeError('urlparamnormal: Could not normalize image parameters'))
+				return _MockReq({
+					'query': {
+						'pages': {
+							'1': {'title': 'File:Good_Match.jpg', 'imageinfo': [{'width': 1200, 'height': 900, 'thumburl': 'https://mock/good.jpg'}]},
+						}
+					}
+				})
+			return _MockReq({'query': {}})
+
+	with mock.patch.object(commons_dedup, '_fetch_bytes', return_value=thumb_bytes):
+		matches = commons_dedup.find_commons_higher_res_matches(
+			_MockSite(),
+			local_path,
+			categories=('Polish-language books',),
+		)
+
+	assert all('.pdf' not in t and '.djvu' not in t for t in queried_titles)
+	assert len(matches) == 1
+	assert matches[0]['title'] == 'File:Good_Match.jpg'

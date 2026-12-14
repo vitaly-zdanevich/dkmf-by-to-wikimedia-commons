@@ -19,6 +19,7 @@ from PIL import Image
 
 
 USER_AGENT = 'dkmf-by-to-wikimedia-commons/1.7 (https://github.com/vitaly-zdanevich/dkmf-by-to-wikimedia-commons)'
+RASTER_IMAGE_EXTENSIONS = frozenset({'.jpg', '.jpeg', '.png', '.tif', '.tiff', '.webp', '.gif'})
 
 
 def compute_dhash(image: Image.Image, hash_size: int = 8) -> int:
@@ -77,7 +78,12 @@ def find_commons_higher_res_matches(
 	seen_titles: set[str] = set()
 
 	def _add_title(title: str) -> None:
-		if title.startswith('File:') and title not in seen_titles and len(cand_titles) < max_candidates:
+		if (
+			title.startswith('File:')
+			and Path(title).suffix.lower() in RASTER_IMAGE_EXTENSIONS
+			and title not in seen_titles
+			and len(cand_titles) < max_candidates
+		):
 			seen_titles.add(title)
 			cand_titles.append(title)
 
@@ -116,18 +122,39 @@ def find_commons_higher_res_matches(
 	if not cand_titles:
 		return []
 
+	def _fetch_imageinfo_pages(titles_chunk: list[str]) -> list[dict[str, Any]]:
+		try:
+			res = commons_site.simple_request(
+				action='query',
+				titles='|'.join(titles_chunk),
+				prop='imageinfo',
+				iiprop='size|url',
+				iiurlwidth=str(thumb_width),
+			).submit()
+			return list(res.get('query', {}).get('pages', {}).values())
+		except Exception:
+			if len(titles_chunk) <= 1:
+				return []
+			pages: list[dict[str, Any]] = []
+			for single in titles_chunk:
+				try:
+					res = commons_site.simple_request(
+						action='query',
+						titles=single,
+						prop='imageinfo',
+						iiprop='size|url',
+						iiurlwidth=str(thumb_width),
+					).submit()
+					pages.extend(res.get('query', {}).get('pages', {}).values())
+				except Exception:
+					info_cache[single] = None
+			return pages
+
 	uncached_titles = [t for t in cand_titles if t not in info_cache]
 	for i in range(0, len(uncached_titles), 25):
 		chunk = uncached_titles[i:i + 25]
-		res = commons_site.simple_request(
-			action='query',
-			titles='|'.join(chunk),
-			prop='imageinfo',
-			iiprop='size|url',
-			iiurlwidth=str(thumb_width),
-		).submit()
 		returned: set[str] = set()
-		for page in res.get('query', {}).get('pages', {}).values():
+		for page in _fetch_imageinfo_pages(chunk):
 			title = page.get('title', '')
 			returned.add(title)
 			if 'missing' in page or not page.get('imageinfo'):
