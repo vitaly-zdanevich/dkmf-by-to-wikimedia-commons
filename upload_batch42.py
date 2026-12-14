@@ -1,10 +1,10 @@
-'''Upload Batch 42: 45 visually verified Belarusian literary classics, periodicals, 1917 revolutionary postcard, unique Imperial/RSFSR banknotes, and WWII Red Army orders.
+'''Upload Batch 42: 44 visually verified Belarusian literary classics, periodicals, 1917 revolutionary postcard, unique Imperial/RSFSR banknotes, and WWII Red Army orders.
 
 Combines:
-- 11 landmark early Belarusian literary editions (1908-1928): Yanka Kupala debut
-  collection Zhaleika (1908) and Advechnaja piesnia (1910); Yakub Kolas Druhoje
-  cytannie (1909), Piesni-zalby (1910), Toustaje palena (1913), Rodnyja zjavy (1914),
-  U paleskaj hlusy (1923), Kazki zyccia (1927), Niomnau dar (1928), Symon Muzyka
+- 10 landmark early Belarusian literary editions (1908-1928): Yanka Kupala debut
+  collection Zhaleika (1908, higher-res upgrade); Yakub Kolas Druhoje cytannie (1909),
+  Piesni-zalby (1910), Toustaje palena (1913), Rodnyja zjavy (1914), U paleskaj hlusy
+  inscribed copy (1923), Kazki zyccia (1927), Niomnau dar (1928), Symon Muzyka
   portrait cover (1928); and the 1928 West Belarusian anthology Run Viesnachodu
 - 6 periodical issues placed directly into their dedicated Wikidata-linked Commons
   categories: Bielaruski Kalendar na 1922 hod (Category:Biełaruski kalendar),
@@ -74,16 +74,6 @@ ITEMS: list[dict[str, Any]] = [
 		'description_be': 'Вокладка першага паэтычнага зборніка Янкі Купалы «Жалейка» (Пецярбург, 1908). Зборы Дзяржаўнага літаратурнага музея Янкі Купалы.',
 		'description_ru': 'Обложка первого поэтического сборника Янки Купалы «Жалейка» (Петербург, 1908). Из собрания Государственного литературного музея Янки Купалы.',
 		'categories': ('Yanka Kupala', 'Belarusian-language books', '1908 books'),
-	},
-	{
-		'fname': '057_knga-advechnaja-pesnja-11_50fd0772-5cc5-41ab-a2a5-6a70e48fdbd3',
-		'filename': 'Yanka Kupala - Advechnaja piesnia first edition cover (St. Petersburg, 1910) - Yanka Kupala Museum.jpg',
-		'author_wikitext': '{{Creator:Yanka Kupala}}',
-		'date_wikitext': '1910',
-		'description_en': 'Front cover of the dramatic poem "Адвечная песьня" ("The Eternal Song") by Yanka Kupala (1882-1942), published by A. Hrynievich in St. Petersburg (1910). Collection of the Yanka Kupala State Literary Museum.',
-		'description_be': 'Вокладка першага выдання драматычнай паэмы Янкі Купалы «Адвечная песьня» (Пецярбург, выданне А. Грыневіча, 1910). Зборы Дзяржаўнага літаратурнага музея Янкі Купалы.',
-		'description_ru': 'Обложка первого издания драматической поэмы Янки Купалы «Адвечная песьня» (Петербург, издание А. Гриневича, 1910). Из собрания Государственного литературного музея Янки Купалы.',
-		'categories': ('Yanka Kupala', 'Belarusian-language books', '1910 books'),
 	},
 	{
 		'fname': '051_knga-drugoe-chitanne-dlja-dzjaceji-belarusa-3_2d136ab0-666f-4a85-82f4-db031c5028dc',

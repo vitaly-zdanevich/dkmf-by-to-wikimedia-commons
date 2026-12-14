@@ -1,4 +1,4 @@
-'''Upload Batch 43: 93 visually verified 1906-1930 public-domain world postage stamps and 4 pre-1931 Horki and Mikhas Lynkou postcards (97 items).
+'''Upload Batch 43: 93 visually verified 1906-1930 public-domain world postage stamps and 3 high-resolution pre-1914 Horki postcards (96 items).
 
 Combines:
 - 93 visually verified 1906-1930 flat 2D postage stamps from Baranavichy Local Lore
@@ -13,9 +13,8 @@ Combines:
   - Dominion of New Zealand (5, 1909-1915, <= 1925 Crown 100-year PD, PD-New Zealand + PD-US-expired)
   - Republic of Colombia (4, 1917-1926, PD-Colombia + PD-US-expired)
   - US Philippines (3, 1906, PD-PhilippinesGov + PD-US-expired)
-- 4 pre-1931 published Belarusian postcards: 3 high-resolution (1100px) 1910-1913 views
-  of Horki (Taksatsiya building, Orshanskaya Street, Zarechye) and a 1929 photo postcard
-  of Belarusian writer Mikhas Lynkou
+- 3 high-resolution (1100px) pre-World War I published Belarusian postcards depicting
+  Horki (1910 Zarechye, 1911 Taksatsiya building, 1913 Orshanskaya Street)
 
 Every item was visually verified on contact sheets, SHA-1 deduplicated, and checked
 against canonical Wikimedia Commons categories.
@@ -92,16 +91,6 @@ EXTRA_POSTCARDS: list[dict[str, Any]] = [
 		'description_be': 'Паштовая картка «Прывітанне з Горак. Аршанская вуліца» (1913). Зборы Горацкага раённага гісторыка-этнаграфічнага музея.',
 		'description_ru': 'Почтовая открытка «Привет из Горок. Оршанская ул.» (1913). Из собрания Горецкого районного историко-этнографического музея.',
 		'categories': ('Horki', 'Postcards of Belarus'),
-		'anon_country': 'BY',
-	},
-	{
-		'slug': 'fotapashtoka-linko-mhas',
-		'filename': 'Mikhas Lynkou portrait photo postcard (1929) - Maksim Bahdanovich Museum.jpg',
-		'date_wikitext': '1929',
-		'description_en': '1929 published portrait photo postcard of Belarusian writer and public figure Mikhas Lynkou (1899-1975). Collection of the Maksim Bahdanovich Literary Museum.',
-		'description_be': 'Фотапаштоўка з партрэтам беларускага пісьменніка Міхася Лынькова (1929). Зборы Літаратурнага музея Максіма Багдановіча.',
-		'description_ru': 'Фотооткрытка с портретом белорусского писателя Михася Лынькова (1929). Из собрания Литературного музея Максима Богдановича.',
-		'categories': ('Michaś Lyńkoŭ', 'Postcards of Belarus'),
 		'anon_country': 'BY',
 	},
 ]
