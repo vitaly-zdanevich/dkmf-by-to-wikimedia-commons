@@ -60,14 +60,14 @@ CATEGORY_SPECS: list[dict[str, Any]] = [
 	},
 	{
 		'category': 'Gazeta Nieświeska',
-		'qid': None,
+		'qid': 'Q142564327',
 		'new_wd_key': 'gazeta_nieswieska',
 		'parents': ('Newspapers of Western Belarus', 'Newspapers in Polish', 'Niasviž'),
 		'create_if_missing': True,
 	},
 	{
 		'category': 'Litovskie eparkhialnye vedomosti',
-		'qid': None,
+		'qid': 'Q142564340',
 		'new_wd_key': 'litovskie_eparkhialnye_vedomosti',
 		'parents': ('Diocesan gazettes of the Russian Empire', '19th-century newspapers of Lithuania', 'Newspapers in Russian'),
 		'create_if_missing': True,
@@ -92,7 +92,7 @@ CATEGORY_SPECS: list[dict[str, Any]] = [
 	},
 	{
 		'category': 'Biełaruski kalendar',
-		'qid': None,
+		'qid': 'Q142564350',
 		'new_wd_key': 'bielaruski_kalendar',
 		'parents': ('Calendars of Belarus', 'Almanacs of Belarus', 'Belarusian-language books'),
 		'create_if_missing': True,

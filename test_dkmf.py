@@ -561,3 +561,12 @@ def test_wikidata_link_commons_category_helper() -> None:
 			# Second call must be a complete no-op (idempotent).
 			res2 = wikidata_ops.link_commons_category_to_wikidata('Q6520505', 'Narodnaja sprava')
 			assert res2 == {'p373_added': False, 'sitelink_added': False}
+
+	# Topic item with P910 (separate Wikimedia category item) must add P373 without conflicting commonswiki sitelink.
+	split_item = _FakeItem(claims={'P910': [_FakeClaim(fake_repo, 'P910')]})
+	fake_pwb2 = types.SimpleNamespace(ItemPage=lambda repo, qid: split_item, Claim=_FakeClaim)
+	with mock.patch.dict(sys.modules, {'pywikibot': fake_pwb2}):
+		with mock.patch.object(wikidata_ops, 'get_wikidata_repo', return_value=fake_repo):
+			res3 = wikidata_ops.link_commons_category_to_wikidata('Q1475939', 'Ogoniok')
+			assert res3 == {'p373_added': True, 'sitelink_added': False}
+			assert not split_item.added_sitelinks

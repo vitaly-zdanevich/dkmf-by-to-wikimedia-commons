@@ -81,10 +81,15 @@ def link_commons_category_to_wikidata(
 	qid: str,
 	category_name: str,
 	*,
+	set_sitelink: bool = True,
 	summary: str = 'Link Wikimedia Commons category (P373 and commonswiki sitelink)',
 	pywikibot_dir: str = DEFAULT_PYWIKIBOT_DIR,
 ) -> dict[str, bool]:
-	'''Idempotently add P373 (Commons category) and commonswiki sitelink to a Wikidata item.'''
+	'''Idempotently add P373 (Commons category) and commonswiki sitelink to a Wikidata item.
+
+	Skips adding a `commonswiki` sitelink when `set_sitelink` is False or when the item
+	already declares a separate category item via P910 (topic's main category).
+	'''
 	import pywikibot
 
 	clean_name = category_name.strip()
@@ -104,7 +109,8 @@ def link_commons_category_to_wikidata(
 		p373_added = True
 
 	sitelink_added = False
-	if 'commonswiki' not in item.sitelinks:
+	has_split_category_item = bool(item.claims.get('P910'))
+	if set_sitelink and not has_split_category_item and 'commonswiki' not in item.sitelinks:
 		item.setSitelink({'site': 'commonswiki', 'title': full_title}, summary=summary)
 		sitelink_added = True
 
