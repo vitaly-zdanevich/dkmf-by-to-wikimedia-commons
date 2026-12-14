@@ -688,6 +688,7 @@ def test_rights_verified_pre1931_stamp_exempt_tags() -> None:
 		'PD-anon-70',
 		'PD-Guatemala',
 		'PD-Liberia',
+		'PD-Yugoslavia',
 	):
 		dec = rights.evaluate_rights(
 			rec_1920,
