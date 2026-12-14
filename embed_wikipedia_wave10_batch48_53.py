@@ -209,17 +209,23 @@ EDITS: list[dict[str, Any]] = [
 	},
 	{
 		'lang': 'be',
-		'title': 'Міхась Лынькоў',
-		'anchor': '== Біяграфія ==',
-		'files': [('Mikhas Lynkou Belarusian writer portrait photo postcard (1929) - Belarusian Literature Museum.jpg', 'Фотапаштоўка з партрэтам Міхася Лынькова (1929, Дзяржаўны музей гісторыі беларускай літаратуры)')],
-		'summary': 'Дададзена фотапаштоўка Міхася Лынькова 1929 г. (dkmf.by)',
+		'title': 'Гродна',
+		'anchor': '== Гісторыя ==',
+		'files': [
+			('J. L. Szereszewski Tobacco Factory in Hrodna Rozkosz cigarette label (1910) - Hrodna Museum.jpg', 'Этыкетка гродзенскай тытунёвай фабрыкі І. Л. Шарашэўскага «Роскошъ / Rozkosz» (1910, Гродзенскі гісторыка-археалагічны музей)'),
+			('Hrodna Kupetskaya Street Ulica Kupiecka pre-1917 postcard - National Historical Museum of Belarus.jpg', 'Купецкая вуліца ў Гродне на паштоўцы пачатку XX ст. (Нацыянальны гістарычны музей Беларусі)'),
+		],
+		'summary': 'Дададзены этыкетка тытунёвай фабрыкі І. Л. Шарашэўскага 1910 г. і паштоўка Гродна (dkmf.by)',
 	},
 	{
 		'lang': 'be-tarask',
-		'title': 'Міхась Лынькоў',
-		'anchor': '== Біяграфія ==',
-		'files': [('Mikhas Lynkou Belarusian writer portrait photo postcard (1929) - Belarusian Literature Museum.jpg', 'Фотапаштоўка з партрэтам Міхася Лынькова (1929)')],
-		'summary': 'Дададзена фотапаштоўка Міхася Лынькова 1929 г. (dkmf.by)',
+		'title': 'Горадня',
+		'anchor': '== Гісторыя ==',
+		'files': [
+			('J. L. Szereszewski Tobacco Factory in Hrodna Papierosy Mocne Arystokratyczne label (1910) - Hrodna Museum.jpg', 'Этыкетка гарадзенскай тытунёвай фабрыкі І. Л. Шарашэўскага (1910, Гарадзенскі гісторыка-археалягічны музэй)'),
+			('Hrodna Neman riverfront steamboat Nadbrzezna pre-1914 postcard (A. Fialko pub.) - Baranavichy Museum.jpg', 'Набярэжная Нёмана ў Горадні на паштоўцы пачатку XX ст.'),
+		],
+		'summary': 'Дададзены этыкетка фабрыкі Шарашэўскага 1910 г. і паштоўка Горадні (dkmf.by)',
 	},
 
 	# --- 3. Hlybokaye 2K House of Podnos Trading Row (Batch 51, 5 langs) ---
