@@ -772,3 +772,44 @@ def test_commons_dedup_dhash_and_higher_res_check(tmp_path) -> None:
 	assert matches[0]['width'] == 1200
 	assert matches[0]['height'] == 900
 	assert matches[0]['hamming'] <= 4
+
+
+def test_rights_polish_photo_no_notice() -> None:
+	photo_shape = {
+		'Name': 'Открытки',
+		'NameBe': 'Паштоўкі',
+		'Species': {'Url': 'pechatnie-izdanija', 'Name': 'Печатные издания', 'NameBe': 'Друкаваныя выданні', 'TypeName': 'Пісьмовая'},
+	}
+	rec_1939 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': ['Вацлав Бялковский'],
+			'Shape': photo_shape,
+			'CreatingTimes': [{'StartYear': 1930, 'EndYear': 1939, 'IsSupposably': False, 'PeriodString': '1930 — 1939 гг.'}],
+		}
+	)
+	dec_ok = rights.evaluate_rights(
+		rec_1939,
+		visual_2d_verified=True,
+		is_polish_photo_no_notice=True,
+		current_year=2026,
+	)
+	assert dec_ok.eligible
+	assert dec_ok.license_wikitext == '{{PD-Poland}}'
+
+	rec_1995 = dkmf_client.parse_exhibit_json(
+		{
+			**MOCK_PAINTING_JSON,
+			'Authors': ['Вацлав Бялковский'],
+			'Shape': photo_shape,
+			'CreatingTimes': [{'StartYear': 1995, 'EndYear': 1995, 'IsSupposably': False, 'PeriodString': '1995 г.'}],
+		}
+	)
+	dec_late = rights.evaluate_rights(
+		rec_1995,
+		visual_2d_verified=True,
+		is_polish_photo_no_notice=True,
+		current_year=2026,
+	)
+	assert not dec_late.eligible
+	assert '1993' in dec_late.reason

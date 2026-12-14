@@ -91,6 +91,13 @@ POST_CUTOFF_EXEMPT_TAGS = frozenset({
 # on 1 January 1996 (PD-1996) and are >70 years old in the EU (PD-anon-70-EU).
 POLAND_URAA_1996_MAX_ANONYMOUS_PUB_YEAR = 1945
 
+# Under Art. 3 of Poland's Copyright Act of 29 March 1926 and Art. 2 of the Act
+# of 10 July 1952, photographs published in Poland without an explicit copyright
+# notice prior to 23 May 1994 entered the public domain in Poland and remained
+# PD on the US URAA date of 1 January 1996 (Template:PD-Poland). We cap at 1993
+# so no partial-1994 date can cross 23 May 1994.
+POLAND_NO_NOTICE_PHOTO_MAX_YEAR = 1993
+
 # Source-country Commons tags for genuinely anonymous/pseudonymous works
 # lawfully published before the US 95-year cutoff (<= 1930 in 2026):
 # - BY: Belarus Law 262-Z Art. 20(3) pre-2024 non-retroactive (50 yr pma/pub)
@@ -160,6 +167,7 @@ def evaluate_rights(
 	official_exempt_tag: str = 'PD-BY-exempt',
 	official_exempt_type: str = '',
 	allow_post_cutoff_exempt: bool = False,
+	is_polish_photo_no_notice: bool = False,
 	anonymous_published_country: str = '',
 	published_pre_cutoff: bool = True,
 	current_year: int | None = None,
@@ -183,6 +191,9 @@ def evaluate_rights(
 	- allow_post_cutoff_exempt: True only for official currency or government
 	  edicts in jurisdictions (`PD-BY-exempt`, `PD-RU-exempt`, `PD-UAGov-Money`,
 	  `PD-USGov`) accepted on Commons after the US 95-year cutoff.
+	- is_polish_photo_no_notice: True only for photographs by Polish authors or
+	  first published in Poland without an explicit copyright notice on or
+	  before 1993 (prior to 23 May 1994), covered by `Template:PD-Poland`.
 	- anonymous_published_country: Source jurisdiction code (`BY`, `RU`, or `EU`)
 	  for genuinely anonymous works lawfully published on or before the US
 	  expiration cutoff (`<= current_year - 96`).
@@ -250,6 +261,31 @@ def evaluate_rights(
 			eligible=False,
 			reason='Official exempt item lacks confirmed pre-cutoff US PD status',
 			license_wikitext='',
+			latest_creation_year=latest_year,
+			verified_death_year=None,
+		)
+
+	if is_polish_photo_no_notice:
+		if date_error or latest_year is None:
+			return RightsDecision(
+				eligible=False,
+				reason=date_error or 'missing creation date for Polish photograph',
+				license_wikitext='',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
+		if latest_year > POLAND_NO_NOTICE_PHOTO_MAX_YEAR:
+			return RightsDecision(
+				eligible=False,
+				reason=f'Polish photograph year {latest_year} exceeds no-notice cutoff {POLAND_NO_NOTICE_PHOTO_MAX_YEAR}',
+				license_wikitext='',
+				latest_creation_year=latest_year,
+				verified_death_year=None,
+			)
+		return RightsDecision(
+			eligible=True,
+			reason=f'Polish photograph published <= {latest_year} without copyright notice (PD-Poland / URAA 1996)',
+			license_wikitext='{{PD-Poland}}',
 			latest_creation_year=latest_year,
 			verified_death_year=None,
 		)
