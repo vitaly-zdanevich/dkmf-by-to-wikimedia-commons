@@ -1,6 +1,6 @@
-'''Embed Batch 39-43 Belarusian icons, Zenon Lenski portrait, 1884 Brest Fortress plan, 1910-1913 Horki postcards, Kupala/Kolas editions, and historical archival documents across 8 Wikipedia languages.
+'''Embed Batch 39-43 Belarusian icons, Zenon Lenski portrait, 1884 Brest Fortress plan, 1910-1913 Horki postcards, Yakub Kolas editions, and historical archival documents across 8 Wikipedia languages.
 
-Covers 43 articles across `be` (11), `be-tarask` (8), `ru` (11), `pl` (4), `uk` (3),
+Covers 41 articles across `be` (10), `be-tarask` (8), `ru` (10), `pl` (4), `uk` (3),
 `en` (2), `de` (2), and `lt` (2). Includes `--dry-run` anchor verification and idempotency
 via `wikipedia_wave8_receipts.json`.
 '''
@@ -393,33 +393,7 @@ EDITS: list[dict[str, Any]] = [
 		'summary': 'Додано облігацію Позики Свободи 1917 року (dkmf.by)',
 	},
 
-	# --- 6. Yanka Kupala & Yakub Kolas landmark books + Bielaruski kalendar (Batch 42) ---
-	{
-		'lang': 'be',
-		'title': 'Жалейка (зборнік)',
-		'anchor': '== Выданне ==',
-		'section_title': '',
-		'files': [
-			(
-				'Yanka Kupala - Zhaleika first poetry collection cover (St. Petersburg, 1908) - Yanka Kupala Museum.jpg',
-				'Вокладка першага выдання зборніка «Жалейка» (Пецярбург, 1908, Музей Янкі Купалы)',
-			),
-		],
-		'summary': 'Дададзена вокладка першага выдання зборніка «Жалейка» 1908 года (dkmf.by)',
-	},
-	{
-		'lang': 'ru',
-		'title': 'Жалейка (сборник)',
-		'anchor': '== Издание ==',
-		'section_title': '',
-		'files': [
-			(
-				'Yanka Kupala - Zhaleika first poetry collection cover (St. Petersburg, 1908) - Yanka Kupala Museum.jpg',
-				'Обложка первого издания сборника «Жалейка» (Петербург, 1908, Музей Янки Купалы)',
-			),
-		],
-		'summary': 'Добавлена обложка первого издания сборника «Жалейка» 1908 года (dkmf.by)',
-	},
+	# --- 6. Yakub Kolas landmark books + Bielaruski kalendar (Batch 42) ---
 	{
 		'lang': 'be',
 		'title': 'Сымон-музыка',
