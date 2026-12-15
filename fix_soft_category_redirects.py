@@ -1,7 +1,7 @@
 '''Replace soft category redirects on uploaded dkmf.by Commons files.
 
 Scans all uploaded files across `batch*_receipts.json`, identifies any file
-currently placed in one of the 26 known Wikimedia Commons soft category
+currently placed in one of the 30 known Wikimedia Commons soft category
 redirects, and replaces each `[[Category:...]]` link with its canonical
 target category without introducing duplicate category links.
 
@@ -23,12 +23,14 @@ REDIRECT_MAP: dict[str, str] = {
 	'Ascension of Christ': 'Ascension of Jesus Christ',
 	'Baptism of Christ': 'Baptism of Jesus Christ',
 	'Brest, Belarus': 'Brest (Belarus)',
+	'Ciška Hartny': 'Zmicier Žylunovič',
 	'Coronation of the Virgin': 'Coronation of Mary',
 	'Crucifixion of Jesus': 'Crucifixion of Christ',
 	'Drawings by Ivan Kramskoi': 'Drawings by Ivan Nikolaevich Kramskoy',
 	'Hrodna Region': 'Grodno Region',
 	'Icons of the Annunciation': 'Icons of Annunciation',
 	'Icons of the Trinity': 'Icons of the Holy Trinity',
+	'Imperial German Army': 'Deutsches Heer',
 	'Ivan Kramskoi': 'Ivan Nikolaevich Kramskoy',
 	'Mahilioŭ': 'Mogilev',
 	'Napoleon Bonaparte': 'Napoleon I of France',
@@ -44,6 +46,8 @@ REDIRECT_MAP: dict[str, str] = {
 	'Theotokos of Pochaiv': 'Theotokos of Pochayiv',
 	'Vasily Polenov': 'Vasiliy Polenov',
 	'Vawkavysk': 'Vaŭkavysk',
+	'Vileyka': 'Viliejka',
+	'Vileyka District': 'Viliejka District',
 }
 
 
