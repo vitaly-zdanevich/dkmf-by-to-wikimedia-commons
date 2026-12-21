@@ -1,12 +1,20 @@
 {
   "Kałośsie (1935–1939)": {
     "category_status": "created",
-    "qid": "Q13030928"
+    "qid": "Q13030928",
+    "linked": true,
+    "p373_added": true,
+    "sitelink_added": true
   },
   "Nioman (1931–1932)": {
-    "category_status": "created"
+    "category_status": "created",
+    "qid": "Q142862288",
+    "linked": true,
+    "p373_added": true,
+    "sitelink_added": true
   },
   "Samapomach (1932–1933)": {
-    "category_status": "created"
+    "category_status": "created",
+    "qid": "Q142862310"
   }
 }

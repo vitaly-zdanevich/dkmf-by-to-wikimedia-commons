@@ -53,7 +53,7 @@ CATEGORIES: list[dict[str, Any]] = [
 	},
 	{
 		'cat': 'Samapomach (1932–1933)',
-		'qid': '',
+		'qid': 'Q142862310',
 		'create_wd': {
 			'labels': {
 				'en': 'Samapomach (1932–1933 journal)',
@@ -152,6 +152,21 @@ def main() -> None:
 			receipts[cat_name] = rec
 			receipts_path.write_text(json.dumps(receipts, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 			print(f'CREATED Wikidata item {qid} for {cat_name}', flush=True)
+		elif qid and spec.get('create_wd'):
+			# Ensure core P31/P495/P407 statements exist on previously created item
+			repo = get_wikidata_repo()
+			wd_item = pywikibot.ItemPage(repo, qid)
+			wd_item.get()
+			for prop, target_qid in (
+				('P31', spec['create_wd']['p31']),
+				('P495', spec['create_wd']['p495']),
+				('P407', spec['create_wd']['p407']),
+			):
+				if not wd_item.claims.get(prop):
+					claim = pywikibot.Claim(repo, prop)
+					claim.setTarget(pywikibot.ItemPage(repo, target_qid))
+					wd_item.addClaim(claim, summary=f'Add {prop} statement')
+					print(f'ADDED {prop}={target_qid} on {qid}', flush=True)
 
 		wd_res = link_commons_category_to_wikidata(qid, cat_name)
 		print(f'LINKED Category:{cat_name} <-> {qid}: {wd_res}', flush=True)
