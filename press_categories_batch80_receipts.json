@@ -15,6 +15,9 @@
   },
   "Samapomach (1932–1933)": {
     "category_status": "created",
-    "qid": "Q142862310"
+    "qid": "Q142862310",
+    "linked": true,
+    "p373_added": false,
+    "sitelink_added": true
   }
 }
